@@ -1,0 +1,2557 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ordo Realitas — Dossiê de Agentes, Compêndio & Mesa Virtual (v1.0)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background-color: #0b0d13; color: #f4f4f5; }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #11141d; }
+    ::-webkit-scrollbar-thumb { background: #2c3344; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3f485e; }
+    .el-Sangue { border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; background: rgba(127, 29, 29, 0.25); }
+    .el-Morte { border-color: rgba(161, 161, 170, 0.5); color: #e4e4e7; background: rgba(39, 39, 42, 0.7); }
+    .el-Conhecimento { border-color: rgba(234, 179, 8, 0.5); color: #fde047; background: rgba(113, 63, 18, 0.25); }
+    .el-Energia { border-color: rgba(168, 85, 247, 0.5); color: #d8b4fe; background: rgba(88, 28, 135, 0.28); }
+    .el-Medo { border-color: rgba(228, 228, 231, 0.6); color: #fafafa; background: rgba(63, 63, 70, 0.45); }
+    .el-Realidade { border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; background: rgba(6, 78, 59, 0.25); }
+    .dossier-panel { background: #13161f; border: 1px solid #222836; }
+    .dossier-inset { background: #0d1017; border: 1px solid #1d2230; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#0b0d13] text-zinc-100 antialiased selection:bg-indigo-500/35">
+
+  <!-- Top Terminal Header -->
+  <header class="sticky top-0 z-40 border-b border-[#222836] bg-[#0e1118]/95 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-[#181c28] border border-indigo-500/40 flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4 text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4" stroke-opacity="0.5"/>
+            <circle cx="12" cy="12" r="2.8" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="truncate">
+          <div class="font-bold text-sm tracking-wide text-zinc-100 truncate flex items-center gap-1.5">
+            <span>ORDO REALITAS</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 font-semibold">v1.0</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1 overflow-x-auto py-1" id="main-nav">
+        <button data-tab="sheet" class="nav-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition whitespace-nowrap">
+          <i data-lucide="user-check" class="w-3.5 h-3.5"></i><span>Ficha</span>
+        </button>
+        <button data-tab="vtt" class="nav-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition whitespace-nowrap">
+          <i data-lucide="map" class="w-3.5 h-3.5"></i><span>Mesa Virtual</span>
+        </button>
+        <button data-tab="gm" class="nav-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition whitespace-nowrap">
+          <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i><span>Mestre</span>
+        </button>
+        <button data-tab="compendium" class="nav-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition whitespace-nowrap">
+          <i data-lucide="book-open" class="w-3.5 h-3.5"></i><span>Compêndio</span>
+        </button>
+        <button data-tab="roller" class="nav-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition whitespace-nowrap">
+          <i data-lucide="dices" class="w-3.5 h-3.5"></i><span>Dados</span>
+        </button>
+      </nav>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <span id="role-badge" class="hidden sm:inline-flex items-center px-2 py-1 rounded-lg text-[10px] font-bold tracking-wider uppercase border"></span>
+        <button id="btn-open-cloud" title="Sincronização em Nuvem (Supabase)" class="p-2 rounded-lg border border-[#222836] bg-[#13161f] hover:bg-[#1c2130] text-zinc-300 transition">
+          <i data-lucide="cloud" class="w-4 h-4"></i>
+        </button>
+        <button id="btn-open-io" title="Importar / Exportar JSON" class="p-2 rounded-lg border border-[#222836] bg-[#13161f] hover:bg-[#1c2130] text-zinc-300 transition">
+          <i data-lucide="file-code-2" class="w-4 h-4"></i>
+        </button>
+        <button id="btn-back-lobby" title="Trocar papel / Voltar ao Lobby" class="p-2 rounded-lg border border-[#222836] bg-[#13161f] hover:bg-[#1c2130] text-zinc-300 transition">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="app-root" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4"></main>
+
+  <!-- Floating Quick Dice Toast -->
+  <div id="dice-toast" class="fixed bottom-4 right-4 z-50 hidden max-w-sm w-[calc(100%-2rem)] rounded-xl border border-[#2d3548] bg-[#13161f]/95 backdrop-blur p-3.5 shadow-2xl transition"></div>
+
+  <!-- Modal Container -->
+  <div id="modal-backdrop" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm items-center justify-center p-4">
+    <div id="modal-box" class="w-full max-w-xl rounded-2xl border border-[#2d3548] bg-[#13161f] shadow-2xl overflow-hidden flex flex-col max-h-[88vh]"></div>
+  </div>
+
+<script>
+(function() {
+  'use strict';
+
+  // =========================================================================
+  // 1. DATABASE — ORDEM PARANORMAL RPG v1.0
+  // =========================================================================
+  const ELEMENTS = ['Sangue', 'Morte', 'Conhecimento', 'Energia', 'Medo'];
+  const NEX_OPTIONS = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 99];
+
+  const PATENTS = [
+    { name: 'Recruta', pp: 0, credit: 'Baixo', limits: { 1: 2, 2: 0, 3: 0, 4: 0 } },
+    { name: 'Operador', pp: 20, credit: 'Médio', limits: { 1: 3, 2: 1, 3: 0, 4: 0 } },
+    { name: 'Agente Especial', pp: 50, credit: 'Médio', limits: { 1: 3, 2: 2, 3: 1, 4: 0 } },
+    { name: 'Oficial de Operações', pp: 100, credit: 'Alto', limits: { 1: 3, 2: 3, 3: 2, 4: 1 } },
+    { name: 'Agente de Elite', pp: 200, credit: 'Ilimitado', limits: { 1: 3, 2: 3, 3: 3, 4: 2 } }
+  ];
+
+  const SKILLS = [
+    { name: 'Acrobacia', attr: 'AGI', trainedOnly: false, loadPenalty: true, desc: 'Equilíbrio, amortecer quedas, escapar de amarras e passar por espaços apertados.' },
+    { name: 'Adestramento', attr: 'PRE', trainedOnly: true, loadPenalty: false, desc: 'Acalmar, treinar e manejar animais.' },
+    { name: 'Artes', attr: 'PRE', trainedOnly: true, loadPenalty: false, desc: 'Expressão artística, atuação, música, pintura e avaliação cultural.' },
+    { name: 'Atletismo', attr: 'FOR', trainedOnly: false, loadPenalty: false, desc: 'Corrida, escalada, natação e saltos.' },
+    { name: 'Atualidades', attr: 'INT', trainedOnly: false, loadPenalty: false, desc: 'Conhecimentos gerais, política, cultura pop, mídia e eventos recentes.' },
+    { name: 'Ciências', attr: 'INT', trainedOnly: true, loadPenalty: false, desc: 'Biologia, física, química, geologia e análises laboratoriais.' },
+    { name: 'Crime', attr: 'AGI', trainedOnly: true, loadPenalty: true, desc: 'Abrir fechaduras, arrombar cofres, furtar bolsos, disfarçar e sabotar mecanismos.' },
+    { name: 'Diplomacia', attr: 'PRE', trainedOnly: false, loadPenalty: false, desc: 'Persuasão, negociação, acalmar pessoas e mudar atitudes.' },
+    { name: 'Enganação', attr: 'PRE', trainedOnly: false, loadPenalty: false, desc: 'Mentir, blefar, falsificar documentos e criar disfarces convincentes.' },
+    { name: 'Fortitude', attr: 'VIG', trainedOnly: false, loadPenalty: false, desc: 'Resistência física a venenos, doenças, fadiga e efeitos corporais.' },
+    { name: 'Furtividade', attr: 'AGI', trainedOnly: false, loadPenalty: true, desc: 'Mover-se em silêncio e esconder-se da percepção inimiga.' },
+    { name: 'Iniciativa', attr: 'AGI', trainedOnly: false, loadPenalty: false, desc: 'Velocidade de reação no início de combates e cenas de urgência.' },
+    { name: 'Intimidação', attr: 'PRE', trainedOnly: false, loadPenalty: false, desc: 'Coagir, assustar e impor respeito pelo medo ou presença.' },
+    { name: 'Intuição', attr: 'PRE', trainedOnly: false, loadPenalty: false, desc: 'Perceber mentiras, intenções ocultas e pressentimentos (nota: Tab 2.1 lista INT, texto p.45/ficha lista PRE).' },
+    { name: 'Investigação', attr: 'INT', trainedOnly: false, loadPenalty: false, desc: 'Vasculhar cenas de crime, encontrar pistas ocultas e conectar evidências.' },
+    { name: 'Luta', attr: 'FOR', trainedOnly: false, loadPenalty: false, desc: 'Ataques corpo a corpo, desarmados ou com armas brancas (ou AGI com Armas Ágeis).' },
+    { name: 'Medicina', attr: 'INT', trainedOnly: false, loadPenalty: false, desc: 'Primeiros socorros (estabilizar Morrendo), tratar ferimentos e necropsia.' },
+    { name: 'Ocultismo', attr: 'INT', trainedOnly: true, loadPenalty: false, desc: 'Conhecimento do Outro Lado, identificar rituais/criaturas e resistir ao Custo do Paranormal.' },
+    { name: 'Percepção', attr: 'PRE', trainedOnly: false, loadPenalty: false, desc: 'Notar detalhes, emboscadas, sons e objetos escondidos.' },
+    { name: 'Pilotagem', attr: 'AGI', trainedOnly: true, loadPenalty: false, desc: 'Conduzir carros, motos, barcos e aeronaves sob pressão.' },
+    { name: 'Pontaria', attr: 'AGI', trainedOnly: false, loadPenalty: false, desc: 'Ataques à distância com armas de fogo, arcos ou arremesso.' },
+    { name: 'Profissão', attr: 'INT', trainedOnly: true, loadPenalty: false, desc: 'Ofício específico (advogado, cozinheiro, engenheiro, jornalista, etc.).' },
+    { name: 'Reflexos', attr: 'AGI', trainedOnly: false, loadPenalty: false, desc: 'Esquivar de explosões, armadilhas e ataques de área.' },
+    { name: 'Religião', attr: 'PRE', trainedOnly: true, loadPenalty: false, desc: 'Teologia, ritos religiosos, simbologia sagrada e acalmar espíritos.' },
+    { name: 'Sobrevivência', attr: 'INT', trainedOnly: false, loadPenalty: false, desc: 'Rastrear, orientar-se em ermos, acampar e lidar com clima extremo.' },
+    { name: 'Tática', attr: 'INT', trainedOnly: true, loadPenalty: false, desc: 'Analisar terreno, planejar emboscadas e coordenar ações em equipe.' },
+    { name: 'Tecnologia', attr: 'INT', trainedOnly: true, loadPenalty: false, desc: 'Hackear sistemas, invadir câmeras, analisar celulares e operar eletrônicos.' },
+    { name: 'Vontade', attr: 'PRE', trainedOnly: false, loadPenalty: false, desc: 'Resistência mental a rituais, medo, tortura e insanidade.' }
+  ];
+
+  const ORIGINS = [
+    { name: 'Acadêmico', skills: ['Ciências', 'Investigação'], power: 'Saber é Poder', desc: 'Quando faz um teste usando Intelecto, pode gastar 2 PE para receber +5 nesse teste.' },
+    { name: 'Agente de Saúde', skills: ['Intuição', 'Medicina'], power: 'Técnica Medicinal', desc: 'Sempre que cura um personagem, você adiciona seu Intelecto no total de PV curados.' },
+    { name: 'Amnésico', skills: [], power: 'Vislumbres do Passado', desc: '2 perícias à escolha do mestre. Uma vez por sessão, teste de Int (DT 10) para lembrar de algo útil; 1/cena 1 PE para refazer teste.' },
+    { name: 'Artista', skills: ['Artes', 'Enganação'], power: 'Magnum Opus', desc: 'Você é famoso por sua obra. Recebe +5 em testes de Diplomacia, Enganação e Intuição contra quem conhece seu trabalho (1x/cena).' },
+    { name: 'Atleta', skills: ['Acrobacia', 'Atletismo'], power: '110%', desc: 'Quando faz um teste de perícia usando Força ou Agilidade (exceto Luta e Pontaria), pode gastar 2 PE para receber +5.' },
+    { name: 'Chef', skills: ['Fortitude', 'Profissão'], power: 'Ingrediente Secreto', desc: 'Em cenas de interlúdio, você pode fazer a ação alimentar-se para preparar um prato especial (bônus duplo ou extra para aliados).' },
+    { name: 'Criminoso', skills: ['Crime', 'Furtividade'], power: 'O Crime Compensa', desc: 'No final de uma missão, um item encontrado pode ser levado para a próxima sem contar no limite de categoria (até cat. máxima).' },
+    { name: 'Cultista Arrependido', skills: ['Ocultismo', 'Religião'], power: 'Traços do Outro Lado', desc: 'Você possui 1 poder paranormal à sua escolha. Porém, começa o jogo com metade da Sanidade normal.' },
+    { name: 'Desgarrado', skills: ['Fortitude', 'Sobrevivência'], power: 'Calejado', desc: 'Você recebe +1 PV para cada 5% de NEX.' },
+    { name: 'Engenheiro', skills: ['Profissão', 'Tecnologia'], power: 'Ferramentas Favoritas', desc: 'Um item à sua escolha (exceto armas) tem sua categoria reduzida em I.' },
+    { name: 'Executivo', skills: ['Diplomacia', 'Profissão'], power: 'Processo Otimizado', desc: 'Sempre que faz um teste de perícia durante um teste estendido ou ação de interlúdio, pode pagar 2 PE para receber +5.' },
+    { name: 'Investigador', skills: ['Investigação', 'Percepção'], power: 'Faro para Pistas', desc: 'Uma vez por cena, quando fizer um teste para procurar pistas, você pode gastar 1 PE para receber +5 nesse teste.' },
+    { name: 'Lutador', skills: ['Luta', 'Reflexos'], power: 'Mão Pesada', desc: 'Você recebe +2 em rolagens de dano com ataques corpo a corpo.' },
+    { name: 'Magnata', skills: ['Diplomacia', 'Pilotagem'], power: 'Patrocinador da Ordem', desc: 'Seu limite de crédito é sempre considerado um acima do atual.' },
+    { name: 'Mercenário', skills: ['Iniciativa', 'Intimidação'], power: 'Posição de Combate', desc: 'No primeiro turno de cada cena de ação, você pode gastar 2 PE para receber uma ação de movimento adicional.' },
+    { name: 'Militar', skills: ['Pontaria', 'Tática'], power: 'Para Bellum', desc: 'Você recebe +2 em rolagens de dano com armas de fogo.' },
+    { name: 'Operário', skills: ['Fortitude', 'Profissão'], power: 'Ferramenta de Trabalho', desc: 'Escolha uma arma simples ou tática ligada à sua profissão; recebe +1 em ataque, dano e margem de ameaça com ela.' },
+    { name: 'Policial', skills: ['Percepção', 'Pontaria'], power: 'Patrulha', desc: 'Você recebe +2 em Defesa.' },
+    { name: 'Religioso', skills: ['Religião', 'Vontade'], power: 'Acalentar', desc: 'Você recebe +5 em testes de Religião para acalmar. Quando acalma alguém, o alvo recupera +1d6 SAN adicional.' },
+    { name: 'Servidor Público', skills: ['Intuição', 'Vontade'], power: 'Espírito Cívico', desc: 'Sempre que faz um teste para ajudar, você pode gastar 1 PE para aumentar o bônus concedido em +2.' },
+    { name: 'Teórico da Conspiração', skills: ['Investigação', 'Ocultismo'], power: 'Eu Já Sabia', desc: 'Você não se abala facilmente: recebe resistência a dano mental igual ao seu Intelecto.' },
+    { name: 'T.I.', skills: ['Investigação', 'Tecnologia'], power: 'Motor de Busca', desc: 'A critério do mestre, sempre que tiver acesso à internet, pode gastar 2 PE para substituir qualquer teste de perícia por Tecnologia.' },
+    { name: 'Trabalhador Rural', skills: ['Adestramento', 'Sobrevivência'], power: 'Desbravador', desc: 'Quando faz um teste de Adestramento ou Sobrevivência, pode gastar 2 PE para receber +5 e ignora penalidade de terreno difícil.' },
+    { name: 'Trambiqueiro', skills: ['Crime', 'Enganação'], power: 'Impostor', desc: 'Uma vez por cena, você pode gastar 2 PE para substituir um teste de perícia qualquer por um teste de Enganação.' },
+    { name: 'Universitário', skills: ['Atualidades', 'Investigação'], power: 'Dedicação', desc: 'Você recebe +1 PE e mais 1 PE adicional a cada NEX ímpar (15%, 25%...). Além disso, seu limite de PE por turno aumenta em +1.' },
+    { name: 'Vítima', skills: ['Reflexos', 'Vontade'], power: 'Cicatrizes Psicológicas', desc: 'Você recebe +1 de Sanidade para cada 5% de NEX.' }
+  ];
+
+  const CLASSES = {
+    Combatente: {
+      name: 'Combatente', pvInit: 20, pvPerStep: 4, peInit: 2, pePerStep: 2, sanInit: 12, sanPerStep: 3,
+      proficiencies: 'Armas simples, armas táticas e proteções leves.',
+      skillsRule: 'Luta ou Pontaria + Fortitude ou Reflexos + 1 + INT perícias.',
+      baseFeature: 'Ataque Especial (5%): Ao fazer um ataque, pode gastar 2 PE para receber +5 no teste de ataque ou na rolagem de dano (25%: 3 PE +10; 55%: 4 PE +15; 85%: 5 PE +20).',
+      powers: [
+        'Armamento Pesado: Proficiência com armas pesadas.',
+        'Artista Marcial: Ataques desarmados causam 1d6 (1d8 em 35%, 1d10 em 70%) e são armas ágeis.',
+        'Ataque de Oportunidade: 1 PE para atacar inimigo que sai do alcance adjacente.',
+        'Combate Defensivo: Ao atacar, pode sofrer -2 no ataque para ganhar +5 em Defesa até o próximo turno.',
+        'Golpe Demolidor: 1 PE ao acertar objeto/quebrar para causar +2d6 de dano.',
+        'Golpe Pesado: O dano das suas armas corpo a corpo aumenta em +1 dado do mesmo tipo.',
+        'Proteção Pesada: Proficiência com proteções pesadas.',
+        'Reflexos Defensivos: +2 em Defesa e em testes de resistência.',
+        'Saque Rápido: Sacar/guardar itens como ação livre e recarregar armas como ação de movimento.',
+        'Segurar o Gatilho: 2 PE após acertar tiro para fazer outro ataque no mesmo alvo.',
+        'Sentido Tático: Soma INT em Iniciativa e Percepção.',
+        'Tanque de Guerra: +2 em Defesa e RD +2 quando usando proteção pesada.',
+        'Tiro Certeiro: Soma AGI no dano com armas de disparo (arcos, bestas) e ignora cobertura leve.',
+        'Tiro de Cobertura: 1 PE para dar +5 Defesa a um aliado com disparo.'
+      ],
+      trails: {
+        Aniquilador: { desc: 'Focado em maestria absoluta com uma única arma favorita.', milestones: { 10: 'A Favorita: Categoria da arma diminui em I.', 40: 'Técnica Secreta: Cat -I; +1x crítico ou +2 margem (2 PE).', 65: 'Técnica Sublime: Aplica ambos e ignora RD.', 99: 'Máquina de Matar: Cat -I; dano base dobra em críticos.' } },
+        'Comandante de Campo': { desc: 'Estrategista que potencializa os aliados.', milestones: { 10: 'Inspirar Confiança: Reação e 2 PE para aliado rerrolar.', 40: 'Estrategista: 1 PE/aliado para ação de movimento extra.', 65: 'Brecha na Guarda: Reação e 2 PE para ataque extra de aliado.', 99: 'Oficial Comandante: 5 PE dá ação padrão extra a aliados.' } },
+        Guerreiro: { desc: 'Especialista em combate corpo a corpo.', milestones: { 10: 'Técnica Letal: +2 na margem de ameaça CaC.', 40: 'Revidar: Ao bloquear, 2 PE para contra-atacar.', 65: 'Força Opressora: 1 PE para empurrar ou derrubar.', 99: 'Potência Máxima: Bônus numéricos de dano dobram.' } },
+        'Operações Especiais': { desc: 'Agente ágil especializado em velocidade.', milestones: { 10: 'Iniciativa Aprimorada: +5 Iniciativa e +1 mov na 1ª rodada.', 40: 'Ataque Extra: 2 PE para ataque adicional.', 65: 'Surto de Adrenalina: 5 PE para ação padrão extra.', 99: 'Sempre Alerta: Turno completo extra na 1ª rodada.' } },
+        'Tropa de Choque': { desc: 'Muralha humana que protege a equipe.', milestones: { 10: 'Casca Grossa: +1 PV/5% NEX e soma VIG na RD de bloqueio.', 40: 'Cai Dentro: 1 PE força inimigo a atacar você.', 65: 'Duro de Matar: 2 PE reduz dano à metade.', 99: 'Inquebrável: Machucado ganha +5 Defesa e RD 5.' } }
+      }
+    },
+    Especialista: {
+      name: 'Especialista', pvInit: 16, pvPerStep: 3, peInit: 3, pePerStep: 3, sanInit: 16, sanPerStep: 4,
+      proficiencies: 'Armas simples e proteções leves.',
+      skillsRule: '7 + INT perícias à sua escolha.',
+      baseFeature: 'Eclético (5%): 2 PE para ser treinado em um teste. Perito (5%): 2 PE para somar +1d6 (25%: +1d8; 55%: +1d10; 85%: +1d12) em 2 perícias.',
+      powers: [
+        'Artista Marcial: Ataques desarmados causam 1d6 e são ágeis.',
+        'Balística Avançada: Proficiência com armas táticas de fogo e +2 no dano.',
+        'Conhecimento Aplicado: 2 PE para usar INT em vez do atributo-base.',
+        'Hacker: +5 em Tecnologia para invadir sistemas.',
+        'Mãos Rápidas: 1 PE para fazer Crime como ação livre.',
+        'Mochila de Utilidades: Item tem categoria -I e -1 espaço.',
+        'Movimento Tático: Ignora terreno difícil.',
+        'Na Trilha Certa: 1 PE para ganhar +1 pista complementar.',
+        'Nerd: 1x/cena Atualidades DT 20 para dica do Mestre.',
+        'Ninja Urbano: Proficiência com armas táticas CaC/disparo e +2 dano.',
+        'Pensamento Ágil: 2 PE para ação extra em investigação.',
+        'Perito em Explosivos: Soma INT na DT de explosivos.',
+        'Primeira Impressão: +2d20 no 1º teste social da cena.'
+      ],
+      trails: {
+        'Atirador de Elite': { desc: 'Franco-atirador de longa distância.', milestones: { 10: 'Mira de Elite: Balas longas + soma INT no dano.', 40: 'Disparo Letal: +2 margem de ameaça ao mirar.', 65: 'Disparo Impactante: 2 PE para derrubar/empurrar.', 99: 'Atirar para Matar: Dano máximo nos dados em crítico.' } },
+        Infiltrador: { desc: 'Mestre em furtividade e ataques furtivos.', milestones: { 10: 'Ataque Furtivo: +1d6 dano (sobe em 40/65/99%).', 40: 'Gatuno: +5 Atletismo/Crime; deslocamento normal furtivo.', 65: 'Assassinar: 3 PE dobra dados de Ataque Furtivo.', 99: 'Sombra Fugaz: Não revela posição ao atacar furtivo.' } },
+        'Médico de Campo': { desc: 'Socorrista de combate.', milestones: { 10: 'Paramédico: 2 PE cura 2d10 PV adjacente.', 40: 'Equipe de Trauma: 2 PE remove condição física.', 65: 'Resgate: Paramédico como ação de movimento.', 99: 'Reanimação: 5 PE reanima aliado recém-morto.' } },
+        Negociador: { desc: 'Rosto social da equipe.', milestones: { 10: 'Eloquência: 1 PE/alvo para fascinar.', 40: 'Discurso Motivador: 4 PE dá +1d20 aos aliados.', 65: 'Eu Conheço um Cara: 1x/missão consegue favor.', 99: 'Truque de Mestre: 5 PE replica habilidade de aliado.' } },
+        Técnico: { desc: 'Engenheiro de campo e arsenal.', milestones: { 10: 'Inventário Otimizado: Soma INT à carga (+INT espaços).', 40: 'Remendão: Reduz cat de itens gerais em I.', 65: 'Improvisar: 2 PE cria item operacional.', 99: 'Preparado para Tudo: 3 PE saca item até cat II.' } }
+      }
+    },
+    Ocultista: {
+      name: 'Ocultista', pvInit: 12, pvPerStep: 2, peInit: 4, pePerStep: 4, sanInit: 20, sanPerStep: 5,
+      proficiencies: 'Armas simples.',
+      skillsRule: 'Ocultismo + Vontade + 3 + INT perícias.',
+      baseFeature: 'Escolhido pelo Outro Lado (5%): 3 rituais de 1º círculo (+1 por NEX). 2º círc em 25%, 3º em 55%, 4º em 85%.',
+      powers: [
+        'Camuflar Ocultismo: 2 PE conjura sem gestos/fala.',
+        'Criar Selo: Fabrica selos no interlúdio.',
+        'Envolto em Mistério: +5 Enganação/Intimidação contra civis.',
+        'Especialista em Elemento: +2 na DT de um elemento.',
+        'Ferramentas Paranormais: Reduz cat de item paranormal em I.',
+        'Fluxo de Poder: Sustenta dois rituais.',
+        'Guiado pelo Paranormal: 2 PE rerrola investigação/percepção.',
+        'Identificação Paranormal: +10 Ocultismo para identificar.',
+        'Improvisar Componentes: 1 PE conjura sem componentes.',
+        'Intuição Paranormal: Usa Ocultismo em vez de Investigação.',
+        'Mestre em Elemento: -1 PE em rituais de um elemento.',
+        'Ritual Potente: Soma INT no dano/cura de rituais.',
+        'Ritual Predileto: -1 PE em um ritual específico.',
+        'Tatuagem Ritualística: -1 PE em rituais pessoais.'
+      ],
+      trails: {
+        Conduíte: { desc: 'Acelera, amplia e anula rituais.', milestones: { 10: 'Ampliar Ritual: 2 PE dobra alcance ou +3m área.', 40: 'Acelerar Ritual: 4 PE conjura como ação livre.', 65: 'Anular Ritual: Reação anula ritual inimigo.', 99: 'Canalizar o Medo: Ritual 4º círculo extra.' } },
+        Flagelador: { desc: 'Usa PV para pagar o Outro Lado.', milestones: { 10: 'Poder do Flagelo: 2 PV por 1 PE de ritual.', 40: 'Abraçar a Dor: 2 PE reduz dano à metade.', 65: 'Absorver Agonia: Ganha PE temp ao abater com ritual.', 99: 'Medo Tangível: Imunidades físicas e RD.' } },
+        Graduado: { desc: 'Erudito de grimórios ritualísticos.', milestones: { 10: 'Saber Ampliado: +1 ritual por círculo.', 40: 'Grimório Ritualístico: Livro com rituais extras.', 65: 'Rituais Eficientes: +5 na DT dos rituais.', 99: 'Conhecendo o Medo: Todos os rituais 1º-3º círc.' } },
+        Intuitivo: { desc: 'Mente blindada contra o paranormal.', milestones: { 10: 'Mente Sã: +5 resistência paranormal.', 40: 'Presença Poderosa: Soma PRE no PE máximo.', 65: 'Inabalável: Imune a Abalado/Apavorado.', 99: 'Presença do Outro Lado: Nunca falha no Custo.' } },
+        'Lâmina Paranormal': { desc: 'Combate com armas amaldiçoadas.', milestones: { 10: 'Lâmina Maldita: Ataca usando Ocultismo.', 40: 'Gladiador Paranormal: +2 PE temp ao acertar.', 65: 'Conjuração Marcial: 2 PE ataca após ritual.', 99: 'Lâmina do Medo: Aprende Lâmina do Medo.' } }
+      }
+    },
+    Mundano: {
+      name: 'Mundano (NEX 0%)', pvInit: 8, pvPerStep: 0, peInit: 1, pePerStep: 0, sanInit: 8, sanPerStep: 0,
+      proficiencies: 'Armas simples.', skillsRule: '1 + INT perícias à escolha.',
+      baseFeature: 'Empenho (NEX 0%): Gasta 1 PE para +2 em um teste.', powers: [], trails: {}
+    }
+  };
+
+  const EQUIPMENT = {
+    weapons: [
+      { name: 'Faca', prof: 'Simples', type: 'CaC Leve', dmg: '1d4', crit: '19', range: 'Curto', dmgType: 'C', cat: 0, spaces: 1, agile: true },
+      { name: 'Martelo', prof: 'Simples', type: 'CaC Leve', dmg: '1d6', crit: '20', range: '-', dmgType: 'I', cat: 0, spaces: 1, agile: false },
+      { name: 'Punhal', prof: 'Simples', type: 'CaC Leve', dmg: '1d4', crit: 'x3', range: '-', dmgType: 'P', cat: 0, spaces: 1, agile: true },
+      { name: 'Bastão', prof: 'Simples', type: 'CaC 1M', dmg: '1d6/1d8', crit: '20', range: '-', dmgType: 'I', cat: 0, spaces: 1, agile: false },
+      { name: 'Machete', prof: 'Simples', type: 'CaC 1M', dmg: '1d6', crit: '19', range: '-', dmgType: 'C', cat: 0, spaces: 1, agile: false },
+      { name: 'Lança', prof: 'Simples', type: 'CaC 1M', dmg: '1d6', crit: '20', range: 'Curto', dmgType: 'P', cat: 0, spaces: 1, agile: false },
+      { name: 'Cajado', prof: 'Simples', type: 'CaC 2M', dmg: '1d6/1d6', crit: '20', range: '-', dmgType: 'I', cat: 0, spaces: 2, agile: true },
+      { name: 'Arco', prof: 'Simples', type: 'Disparo 2M', dmg: '1d6', crit: 'x3', range: 'Médio', dmgType: 'P', cat: 0, spaces: 2, agile: false },
+      { name: 'Balestra', prof: 'Simples', type: 'Disparo 2M', dmg: '1d8', crit: '19', range: 'Médio', dmgType: 'P', cat: 1, spaces: 2, agile: false },
+      { name: 'Pistola', prof: 'Simples', type: 'Fogo Leve', dmg: '1d12', crit: '18', range: 'Curto', dmgType: 'B', cat: 1, spaces: 1, agile: false },
+      { name: 'Revólver', prof: 'Simples', type: 'Fogo Leve', dmg: '2d6', crit: '19/x3', range: 'Curto', dmgType: 'B', cat: 1, spaces: 1, agile: false },
+      { name: 'Fuzil de Caça', prof: 'Simples', type: 'Fogo 2M', dmg: '2d8', crit: '19/x3', range: 'Médio', dmgType: 'B', cat: 1, spaces: 2, agile: false },
+      { name: 'Machadinha', prof: 'Tática', type: 'CaC Leve', dmg: '1d6', crit: 'x3', range: 'Curto', dmgType: 'C', cat: 0, spaces: 1, agile: false },
+      { name: 'Nunchaku', prof: 'Tática', type: 'CaC Leve', dmg: '1d8', crit: '20', range: '-', dmgType: 'I', cat: 0, spaces: 1, agile: true },
+      { name: 'Corrente', prof: 'Tática', type: 'CaC 1M', dmg: '1d8', crit: '20', range: '-', dmgType: 'I', cat: 0, spaces: 1, agile: false },
+      { name: 'Espada', prof: 'Tática', type: 'CaC 1M', dmg: '1d8/1d10', crit: '19', range: '-', dmgType: 'C', cat: 1, spaces: 1, agile: false },
+      { name: 'Florete', prof: 'Tática', type: 'CaC 1M', dmg: '1d6', crit: '18', range: '-', dmgType: 'P', cat: 1, spaces: 1, agile: true },
+      { name: 'Machado', prof: 'Tática', type: 'CaC 1M', dmg: '1d8', crit: 'x3', range: '-', dmgType: 'C', cat: 1, spaces: 1, agile: false },
+      { name: 'Maça', prof: 'Tática', type: 'CaC 1M', dmg: '2d4', crit: '20', range: '-', dmgType: 'I', cat: 1, spaces: 1, agile: false },
+      { name: 'Acha', prof: 'Tática', type: 'CaC 2M', dmg: '1d12', crit: 'x3', range: '-', dmgType: 'C', cat: 1, spaces: 2, agile: false },
+      { name: 'Gadanho', prof: 'Tática', type: 'CaC 2M', dmg: '2d4', crit: 'x4', range: '-', dmgType: 'C', cat: 1, spaces: 2, agile: false },
+      { name: 'Katana', prof: 'Tática', type: 'CaC 2M (1M se Vet)', dmg: '1d10', crit: '19', range: '-', dmgType: 'C', cat: 1, spaces: 2, agile: true },
+      { name: 'Marreta', prof: 'Tática', type: 'CaC 2M', dmg: '3d4', crit: '20', range: '-', dmgType: 'I', cat: 1, spaces: 2, agile: false },
+      { name: 'Montante', prof: 'Tática', type: 'CaC 2M', dmg: '2d6', crit: '19', range: '-', dmgType: 'C', cat: 1, spaces: 2, agile: false },
+      { name: 'Motosserra', prof: 'Tática', type: 'CaC 2M', dmg: '3d6', crit: '20', range: '-', dmgType: 'C', cat: 1, spaces: 2, agile: false },
+      { name: 'Submetralhadora', prof: 'Tática', type: 'Fogo 1M', dmg: '2d6', crit: '19/x3', range: 'Curto', dmgType: 'B', cat: 1, spaces: 1, agile: false },
+      { name: 'Espingarda', prof: 'Tática', type: 'Fogo 2M', dmg: '4d6', crit: '20/x3', range: 'Curto', dmgType: 'B', cat: 1, spaces: 2, agile: false },
+      { name: 'Fuzil de Assalto', prof: 'Tática', type: 'Fogo 2M', dmg: '2d10', crit: '19/x3', range: 'Médio', dmgType: 'B', cat: 2, spaces: 2, agile: false },
+      { name: 'Fuzil de Precisão', prof: 'Tática', type: 'Fogo 2M', dmg: '2d10', crit: '19/x3', range: 'Longo', dmgType: 'B', cat: 3, spaces: 2, agile: false },
+      { name: 'Bazuca', prof: 'Pesada', type: 'Fogo 2M', dmg: '10d8', crit: '20', range: 'Médio', dmgType: 'I (Área)', cat: 3, spaces: 2, agile: false },
+      { name: 'Lança-Chamas', prof: 'Pesada', type: 'Fogo 2M', dmg: '6d6', crit: '20', range: 'Curto', dmgType: 'Fogo', cat: 3, spaces: 2, agile: false },
+      { name: 'Metralhadora', prof: 'Pesada', type: 'Fogo 2M', dmg: '2d12', crit: '19/x3', range: 'Médio', dmgType: 'B', cat: 2, spaces: 2, agile: false }
+    ],
+    protections: [
+      { name: 'Proteção Leve', defBonus: 5, cat: 1, spaces: 2, desc: 'Jaqueta reforçada ou colete tático leve. Sem penalidade de carga.' },
+      { name: 'Proteção Pesada', defBonus: 10, cat: 2, spaces: 5, desc: 'Colete balístico completo. RD 2 Balístico/Corte/Impacto/Perfuração. Penalidade de carga (-5).' },
+      { name: 'Escudo', defBonus: 2, cat: 0, spaces: 2, desc: 'Escudo tático (+2 Defesa acumulável com proteção).' }
+    ],
+    general: [
+      { name: 'Munição (Balas Curtas / Longas / Cartuchos)', cat: 0, spaces: 1, desc: 'Balas curtas (Cat 0), Longas / Cartuchos (Cat I). Dura 1 cena.' },
+      { name: 'Kit de Perícia (Medicina, Crime, Téc.)', cat: 0, spaces: 1, desc: 'Evita penalidade de -5 em usos que exigem ferramentas.' },
+      { name: 'Cicatrizante', cat: 1, spaces: 1, desc: 'Ação padrão cura 2d8+2 PV.' },
+      { name: 'Bandoleira', cat: 1, spaces: 1, desc: 'Saca/guarda 1 item como ação livre 1x/rodada.' },
+      { name: 'Lanterna Tática', cat: 1, spaces: 1, desc: 'Cone 9m; pode ofuscar inimigo adjacente.' },
+      { name: 'Vestimenta (+2 em uma perícia)', cat: 1, spaces: 1, desc: '+2 em uma perícia (Aprimorada: Cat II, +5).' },
+      { name: 'Utensílio (+2 em uma perícia)', cat: 1, spaces: 1, desc: '+2 em uma perícia (Aprimorado: Cat II, +5).' },
+      { name: 'Granada de Fragmentação', cat: 1, spaces: 1, desc: '8d6 perfuração em raio de 6m (Reflexos metade).' },
+      { name: 'Granada de Atordoamento', cat: 1, spaces: 1, desc: 'Atordoado por 1 rodada.' },
+      { name: 'Componentes Ritualísticos', cat: 0, spaces: 1, desc: 'Necessário para conjurar rituais de 1 elemento.' },
+      { name: 'Amarras de (Elemento)', cat: 2, spaces: 1, desc: 'Imobiliza criaturas do elemento opressor.' },
+      { name: 'Crânio Espiral', cat: 2, spaces: 1, desc: '1x/dia ganha uma ação padrão adicional.' }
+    ],
+    mods: [
+      { name: 'Certeira (Arma)', catAdd: 1, desc: '+2 nos testes de ataque.' },
+      { name: 'Cruel (Arma)', catAdd: 1, desc: '+2 nas rolagens de dano.' },
+      { name: 'Perigosa (Arma)', catAdd: 1, desc: '+2 na margem de ameaça.' },
+      { name: 'Tática (Arma)', catAdd: 1, desc: 'Saque como ação livre.' },
+      { name: 'Mira Laser (Fogo)', catAdd: 1, desc: '+2 na margem de ameaça.' },
+      { name: 'Silenciador (Fogo)', catAdd: 1, desc: 'Reduz penalidade de Furtividade ao atirar.' },
+      { name: 'Reforçada (Proteção)', catAdd: 1, desc: '+2 Defesa e +1 espaço.' }
+    ],
+    curses: [
+      { name: 'Sanguinária (Sangue)', catAdd: 'II (1ª) / I (+)', desc: 'Deixa alvo Sangrando (1d6/turno).' },
+      { name: 'Consumidora (Morte)', catAdd: 'II (1ª) / I (+)', desc: 'Alvo fica Lento por 1 rodada.' },
+      { name: 'Senciente (Conhecimento)', catAdd: 'II (1ª) / I (+)', desc: 'Arma flutua e ataca sozinha (2 PE).' },
+      { name: 'Energética (Energia)', catAdd: 'II (1ª) / I (+)', desc: '+5 ataque, ignora RD, dano Energia.' },
+      { name: 'Regenerativa (Sangue)', catAdd: 'II (1ª) / I (+)', desc: '1 PE recupera 1d12 PV (1x/cena).' }
+    ]
+  };
+
+  const RITUALS = [
+    { name: 'Amaldiçoar Arma', circle: 1, element: 'Sangue/Morte/Conhecimento/Energia', exec: 'Padrão', range: 'Toque', target: '1 arma', dur: 'Cena', res: '-', desc: 'A arma causa +1d6 de dano do elemento escolhido.', upgrades: 'Discente (+2 PE): +2d6. Verdadeiro (+5 PE): +4d6.' },
+    { name: 'Armadura de Sangue', circle: 1, element: 'Sangue', exec: 'Padrão', range: 'Pessoal', target: 'Você', dur: 'Cena', res: '-', desc: '+5 em Defesa.', upgrades: 'Discente (+2 PE): +10 Def, RD 5. Verdadeiro (+5 PE): +15 Def, RD 10.' },
+    { name: 'Cicatrização', circle: 1, element: 'Morte', exec: 'Padrão', range: 'Toque', target: '1 ser', dur: 'Instantânea', res: '-', desc: 'Cura 3d8+3 PV, alvo envelhece 1 ano.', upgrades: 'Discente (+2 PE): 5d8+5. Verdadeiro (+9 PE): 7d8+7 em até 5 alvos.' },
+    { name: 'Compreensão Paranormal', circle: 1, element: 'Conhecimento', exec: 'Padrão', range: 'Toque', target: '1 ser/objeto', dur: 'Cena', res: 'Vontade anula', desc: 'Entende qualquer idioma ou lê emoções superficiais.', upgrades: 'Discente (+2 PE): Lê pensamentos.' },
+    { name: 'Decadência', circle: 1, element: 'Morte', exec: 'Padrão', range: 'Toque', target: '1 ser', dur: 'Instantânea', res: 'Fortitude metade', desc: 'Causa 2d8+2 de dano de Morte.', upgrades: 'Discente (+2 PE): 3d8+3 + ataque CaC. Verdadeiro (+5 PE): 8d8+8.' },
+    { name: 'Eletrocussão', circle: 1, element: 'Energia', exec: 'Padrão', range: 'Curto', target: '1 ser/objeto', dur: 'Instantânea', res: 'Fortitude parcial', desc: '3d6 Energia e deixa Vulnerável 1 rodada.', upgrades: 'Discente (+2 PE): Linha 30m, 6d6. Verdadeiro (+5 PE): Área 6m, 8d6.' },
+    { name: 'Ódio Incontrolável', circle: 1, element: 'Sangue', exec: 'Padrão', range: 'Toque', target: '1 pessoa', dur: 'Cena', res: '-', desc: '+2 atk/dano CaC e RD 5 física.', upgrades: 'Discente (+2 PE): Ataque extra. Verdadeiro (+5 PE): +5 atk/dano.' },
+    { name: 'Perturbação', circle: 1, element: 'Conhecimento', exec: 'Padrão', range: 'Curto', target: '1 pessoa', dur: 'Instantânea', res: 'Vontade anula', desc: 'Ordem de 1 palavra (Fuja, Largue, Pare, Sente, Venha).', upgrades: 'Discente (+2 PE): "Sofra" 3d8 mental.' },
+    { name: 'Cinerária', circle: 1, element: 'Medo', exec: 'Padrão', range: 'Curto', target: 'Nuvem 6m', dur: 'Cena', res: '-', desc: '+5 DT e -2 PE para rituais na névoa.', upgrades: 'Verdadeiro (+5 PE): Maximiza dados de dano.' },
+    { name: 'Descarnar', circle: 2, element: 'Sangue', exec: 'Padrão', range: 'Toque', target: '1 ser', dur: 'Instantânea', res: 'Fortitude parcial', desc: '6d8 Corte + Sangramento (2d6/turno).', upgrades: 'Discente (+3 PE): 10d8.' },
+    { name: 'Paradoxo', circle: 2, element: 'Morte', exec: 'Padrão', range: 'Médio', target: 'Esfera 6m', dur: 'Instantânea', res: 'Fortitude metade', desc: '6d6 de dano de Morte em área.', upgrades: 'Discente (+3 PE): Esfera 4d6/turno.' },
+    { name: 'Esconder dos Olhos', circle: 2, element: 'Conhecimento', exec: 'Livre', range: 'Pessoal', target: 'Você', dur: '1 rodada', res: '-', desc: 'Invisível (+15 Furtividade).', upgrades: 'Discente (+3 PE): Cena (quebra ao atacar).' },
+    { name: 'Tela de Ruído', circle: 2, element: 'Energia', exec: 'Reação', range: 'Pessoal', target: 'Você', dur: 'Instantânea', res: '-', desc: 'RD 15 contra um dano (ou 30 PV temp).', upgrades: 'Discente (+3 PE): RD 30 ou 60 PV temp.' },
+    { name: 'Ferver Sangue', circle: 3, element: 'Sangue', exec: 'Padrão', range: 'Curto', target: '1 ser', dur: 'Sustentada', res: 'Fortitude parcial', desc: '4d8 Sangue/turno e deixa Fraco.', upgrades: 'Verdadeiro (+4 PE): Múltiplos alvos.' },
+    { name: 'Âncora Temporal', circle: 3, element: 'Morte', exec: 'Padrão', range: 'Curto', target: '1 ser', dur: 'Cena', res: 'Vontade parcial', desc: 'Alvo não sai de um raio de 3m.', upgrades: 'Verdadeiro (+4 PE): Todos os inimigos em alcance curto.' },
+    { name: 'Alterar Memória', circle: 3, element: 'Conhecimento', exec: 'Padrão', range: 'Toque', target: '1 pessoa', dur: 'Instantânea', res: 'Vontade anula', desc: 'Reescreve até 1h de memória.', upgrades: 'Verdadeiro (+4 PE): Até 24h.' },
+    { name: 'Salto Fantasma', circle: 3, element: 'Energia', exec: 'Padrão', range: 'Médio', target: 'Você', dur: 'Instantânea', res: '-', desc: 'Teleporta para ponto visível.', upgrades: 'Discente (+4 PE): Leva aliados.' },
+    { name: 'Vínculo de Sangue', circle: 4, element: 'Sangue', exec: 'Padrão', range: 'Curto', target: '1 ser', dur: 'Cena', res: 'Fortitude anula', desc: 'Transfere metade do dano sofrido ao alvo.', upgrades: '-' },
+    { name: 'Fim Inevitável', circle: 4, element: 'Morte', exec: 'Completa', range: 'Extremo', target: 'Buraco negro 9m', dur: '3 rodadas', res: 'Fortitude parcial', desc: '100 dano de Morte/rodada.', upgrades: '-' },
+    { name: 'Inexistir', circle: 4, element: 'Conhecimento', exec: 'Padrão', range: 'Toque', target: '1 ser', dur: 'Instantânea', res: 'Vontade parcial', desc: '10d12+10 Conhecimento; 0 PV apaga da existência.', upgrades: 'Discente (+5 PE): 15d12+15.' },
+    { name: 'Deflagração de Energia', circle: 4, element: 'Energia', exec: 'Completa', range: 'Pessoal', target: 'Explosão 15m', dur: 'Instantânea', res: 'Fortitude metade', desc: '3d10×10 Energia em todos.', upgrades: '-' },
+    { name: 'Lâmina do Medo', circle: 4, element: 'Medo', exec: 'Padrão', range: 'Toque', target: '1 ser', dur: 'Instantânea', res: 'Fortitude parcial', desc: 'Reduz PV a 0 se falhar (Lâmina 99%).', upgrades: '-' }
+  ];
+
+  const PARANORMAL_POWERS = [
+    { name: 'Sangue de Ferro', element: 'Sangue', req: '-', desc: '+2 PV por 5% de NEX. Afinidade: +5 Fortitude e imunidade a venenos/doenças.' },
+    { name: 'Arma de Sangue', element: 'Sangue', req: '-', desc: '2 PE cria arma natural (1d6 corte, crit 20).' },
+    { name: 'Anatomia Insana', element: 'Sangue', req: 'Sangue 1', desc: '50% de chance de ignorar dano extra de críticos.' },
+    { name: 'Potencial Aprimorado', element: 'Morte', req: '-', desc: '+1 PE por 5% de NEX.' },
+    { name: 'Surto Temporal', element: 'Morte', req: 'Morte 2', desc: '1x/cena, 3 PE para ação padrão adicional.' },
+    { name: 'Escapar da Morte', element: 'Morte', req: 'Morte 1', desc: '1x/cena, se cair a 0 PV, fica com 1 PV.' },
+    { name: 'Visão do Oculto', element: 'Conhecimento', req: '-', desc: '+5 em Percepção e enxerga no escuro.' },
+    { name: 'Expansão de Conhecimento', element: 'Conhecimento', req: 'Conhecimento 1', desc: 'Aprende 1 poder de outra classe.' },
+    { name: 'Precognição', element: 'Conhecimento', req: 'Conhecimento 1', desc: '+2 Defesa e +2 em resistências.' },
+    { name: 'Afortunado', element: 'Energia', req: '-', desc: 'Rerrola resultados 1 em dados (exceto d20).' },
+    { name: 'Campo Protetor', element: 'Energia', req: 'Energia 1', desc: 'Ao esquivar, 1 PE dá +5 Defesa.' },
+    { name: 'Golpe de Sorte', element: 'Energia', req: 'Energia 1', desc: '+1 na margem de ameaça.' }
+  ];
+
+  const BESTIARY = [
+    { name: 'Zumbi de Sangue', element: 'Sangue', vd: 10, def: 17, pv: 45, atk: 'Garras +5 (1d6+5)', notes: 'Vulnerável a Morte.' },
+    { name: 'Aberração de Carne', element: 'Sangue', vd: 40, def: 19, pv: 110, atk: 'Pancada +10 (2d6+8)', notes: 'Agarra alvos.' },
+    { name: 'Dama de Sangue', element: 'Sangue', vd: 40, def: 18, pv: 95, atk: 'Garras +11 (1d8+6)', notes: 'Plantas carnívoras.' },
+    { name: 'Zumbi de Sangue Bestial', element: 'Sangue', vd: 80, def: 23, pv: 180, atk: '2x Garras +15 (1d10+10)', notes: 'Salto e dilaceração.' },
+    { name: 'Mulher Afogada', element: 'Sangue', vd: 120, def: 25, pv: 240, atk: 'Mordida +18 (2d8+12)', notes: 'Poças de sangue.' },
+    { name: 'Enpap-X', element: 'Sangue', vd: 180, def: 28, pv: 360, atk: '2x Socos +22 (2d10+15)', notes: 'Correntes e fúria.' },
+    { name: 'Colossal', element: 'Sangue', vd: 240, def: 32, pv: 520, atk: 'Esmagar +28 (4d10+20)', notes: 'Tamanho Colossal.' },
+    { name: 'Minotauro', element: 'Sangue', vd: 280, def: 34, pv: 600, atk: 'Machado +32 (3d12+22)', notes: 'Investida brutal.' },
+    { name: 'Carente', element: 'Sangue', vd: 320, def: 37, pv: 720, atk: 'Garras +35 (3d10+24)', notes: 'Imita voz de criança.' },
+    { name: 'Kerberos', element: 'Sangue', vd: 340, def: 39, pv: 800, atk: '3x Mordidas +36 (2d12+20)', notes: 'Três cabeças.' },
+    { name: 'Aniquilação', element: 'Sangue', vd: 360, def: 41, pv: 950, atk: 'Cauda +40 (4d12+25)', notes: 'Destruição colossal.' },
+    { name: 'O Diabo', element: 'Sangue', vd: 400, def: 48, pv: 1500, atk: 'Garras +45 (6d10+30)', notes: 'Relíquia de Sangue.' },
+    { name: 'Esqueleto de Lodo', element: 'Morte', vd: 10, def: 16, pv: 35, atk: 'Garras +5 (1d6+4)', notes: 'Vulnerável a Energia.' },
+    { name: 'Succ', element: 'Morte', vd: 40, def: 20, pv: 85, atk: 'Sufocar +10 (2d6 Morte)', notes: 'Suga o ar.' },
+    { name: 'Aracnasita', element: 'Morte', vd: 100, def: 25, pv: 210, atk: 'Quelíceras +17 (2d8+10)', notes: 'Aracnídeo de lodo.' },
+    { name: 'Carniçal Preto da Morte', element: 'Morte', vd: 100, def: 26, pv: 220, atk: 'Pancada +18 (2d10+12)', notes: 'Controla cadáveres.' },
+    { name: 'Escutado', element: 'Morte', vd: 120, def: 26, pv: 250, atk: 'Som Espiral +18 (3d6 Morte)', notes: 'Reage a ruídos.' },
+    { name: 'Múmia Xipófaga', element: 'Morte', vd: 220, def: 31, pv: 450, atk: '2x Ataduras +26 (2d10+14)', notes: 'Drena tempo.' },
+    { name: 'Marionete', element: 'Morte', vd: 280, def: 35, pv: 580, atk: 'Fios +31 (3d8+18)', notes: 'Controla corpos.' },
+    { name: 'Nidere', element: 'Morte', vd: 340, def: 40, pv: 760, atk: 'Mordida +37 (4d10+22)', notes: 'Ossos invertidos.' },
+    { name: 'Ceifador Espiral', element: 'Morte', vd: 380, def: 43, pv: 1050, atk: 'Foice +42 (5d12+25)', notes: 'Manipula turnos.' },
+    { name: 'O Deus da Morte', element: 'Morte', vd: 400, def: 50, pv: 1600, atk: 'Toque +46 (6d12+30)', notes: 'Relíquia de Morte.' },
+    { name: 'Existido', element: 'Conhecimento', vd: 10, def: 15, pv: 40, atk: 'Toque +5 (1d6+3)', notes: 'Vulnerável a Sangue.' },
+    { name: 'Vulto', element: 'Conhecimento', vd: 60, def: 22, pv: 120, atk: 'Sussurro +13 (2d6+6)', notes: 'Sombras.' },
+    { name: 'Parasita de Culpa', element: 'Conhecimento', vd: 80, def: 23, pv: 150, atk: 'Ilusão (3d6 San)', notes: 'Remorso.' },
+    { name: 'Lembrado', element: 'Conhecimento', vd: 100, def: 24, pv: 190, atk: 'Lâmina +16 (2d8+8)', notes: 'Ecos apagados.' },
+    { name: 'Rastejador Sombrio', element: 'Conhecimento', vd: 160, def: 28, pv: 310, atk: 'Garras +21 (2d10+12)', notes: 'Teleporta em sombras.' },
+    { name: 'Ocioso', element: 'Conhecimento', vd: 220, def: 32, pv: 440, atk: 'Olhar (4d8 Mental)', notes: 'Observa imóveis.' },
+    { name: 'Bicho-Papão', element: 'Conhecimento', vd: 320, def: 38, pv: 700, atk: 'Garras +35 (3d12+20)', notes: 'Traumas.' },
+    { name: 'Estrangeiro', element: 'Conhecimento', vd: 340, def: 39, pv: 750, atk: 'Raio Psíquico +36', notes: 'Sinais.' },
+    { name: 'Silhueta', element: 'Conhecimento', vd: 360, def: 41, pv: 850, atk: 'Apagamento +39', notes: 'Apaga memórias.' },
+    { name: 'Anjo', element: 'Conhecimento', vd: 380, def: 44, pv: 1000, atk: 'Julgamento +42', notes: 'Olhos dourados.' },
+    { name: 'Máscara do Desespero', element: 'Conhecimento', vd: 400, def: 49, pv: 1450, atk: 'Sigilos +45', notes: 'Relíquia de Conhecimento.' },
+    { name: 'Anárquico', element: 'Energia', vd: 20, def: 18, pv: 55, atk: 'Toque Caótico +7 (1d8+4)', notes: 'Vulnerável a Conhecimento.' },
+    { name: 'Perturbado de Energia', element: 'Energia', vd: 40, def: 20, pv: 90, atk: 'Descarga +11 (2d6+5)', notes: 'Distorce eletrônicos.' },
+    { name: 'Ciborgue', element: 'Energia', vd: 60, def: 22, pv: 130, atk: 'Lâmina/Laser +14', notes: 'Sucata tecnológica.' },
+    { name: 'Anárquico Descontrolado', element: 'Energia', vd: 100, def: 25, pv: 210, atk: 'Rajada +17 (3d6+8)', notes: 'Efeitos aleatórios.' },
+    { name: 'Sukkalgir', element: 'Energia', vd: 140, def: 27, pv: 290, atk: 'Grito Estático +19', notes: 'Voa e gera estática.' },
+    { name: 'Viajante', element: 'Energia', vd: 200, def: 31, pv: 410, atk: 'Furtivo +25 (3d10+12)', notes: 'Só aparece em fotos.' },
+    { name: 'Anomiático', element: 'Energia', vd: 220, def: 32, pv: 460, atk: 'Distorção +26', notes: 'Altera gravidade.' },
+    { name: 'Infecticídio', element: 'Energia', vd: 280, def: 35, pv: 590, atk: 'Vírus Digital +31', notes: 'Vírus paranormal.' },
+    { name: 'Telopsia', element: 'Energia', vd: 320, def: 38, pv: 690, atk: 'Estática +34', notes: 'Sai de telas.' },
+    { name: 'Tempestuoso', element: 'Energia', vd: 340, def: 40, pv: 780, atk: 'Relâmpago +37', notes: 'Plasma vivo.' },
+    { name: 'Anomalia', element: 'Energia', vd: 360, def: 42, pv: 900, atk: 'Colapso +40', notes: 'Fenda espacial.' },
+    { name: 'Anfitrião', element: 'Energia', vd: 413, def: 50, pv: 1550, atk: 'Jogos Caóticos +47', notes: 'Relíquia de Energia (VD 413).' },
+    { name: 'Degolificada', element: 'Medo', vd: 320, def: 38, pv: 740, atk: 'Grito / Cabelos +35', notes: 'Enigma de Medo obrigatório.' },
+    { name: 'Cultista Iniciado', element: 'Realidade', vd: 20, def: 15, pv: 35, atk: 'Punhal +6 / Ritual 1º', notes: 'Humano ocultista.' },
+    { name: 'Mercenário / Bandido', element: 'Realidade', vd: 20, def: 16, pv: 40, atk: 'Pistola +7 (1d12+2)', notes: 'Inimigo armado.' },
+    { name: 'Policial Tático', element: 'Realidade', vd: 40, def: 19, pv: 65, atk: 'Fuzil +10 (2d10)', notes: 'Táticas de esquadrão.' },
+    { name: 'Líder de Culto', element: 'Realidade', vd: 100, def: 24, pv: 160, atk: 'Rituais 2º/3º Círculo', notes: 'Comanda cultistas.' }
+  ];
+
+  const CONDITIONS = [
+    { name: 'Abalado', cat: 'Medo', desc: '-1d20 em testes. Se ficar Abalado novamente, torna-se Apavorado.' },
+    { name: 'Agarrado', cat: 'Física', desc: 'Desprevenido e Imóvel; sofre -1d20 em ataques.' },
+    { name: 'Alquebrado', cat: 'Mental', desc: 'Custo de habilidades e rituais aumenta em +1 PE.' },
+    { name: 'Apavorado', cat: 'Medo', desc: '-2d20 em testes e deve fugir da fonte do medo.' },
+    { name: 'Atordoado', cat: 'Mental', desc: 'Desprevenido e não pode fazer ações.' },
+    { name: 'Caído', cat: 'Física', desc: '-5 em ataques CaC e -5 Defesa contra CaC (+5 contra distância).' },
+    { name: 'Cego', cat: 'Sentidos', desc: 'Desprevenido, lento, alvos têm camuflagem total.' },
+    { name: 'Confuso', cat: 'Mental', desc: 'Age aleatoriamente (1d6).' },
+    { name: 'Debilitado', cat: 'Física', desc: '-2d20 em testes de AGI, FOR e VIG.' },
+    { name: 'Desprevenido', cat: 'Física', desc: '-5 em Defesa e -1d20 em Reflexos.' },
+    { name: 'Em Chamas', cat: 'Física', desc: '1d6 de dano de Fogo no início de cada turno.' },
+    { name: 'Enjoado', cat: 'Física', desc: 'Só pode fazer ação padrão OU de movimento.' },
+    { name: 'Enredado', cat: 'Física', desc: 'Lento, Vulnerável e -1d20 em ataques.' },
+    { name: 'Envenenado', cat: 'Física', desc: 'Efeito varia conforme o veneno.' },
+    { name: 'Exausto', cat: 'Fadiga', desc: 'Debilitado, Lento e Vulnerável.' },
+    { name: 'Fascinado', cat: 'Mental', desc: '-2d20 em Percepção e só observa a fonte.' },
+    { name: 'Fatigado', cat: 'Fadiga', desc: 'Fraco e Vulnerável.' },
+    { name: 'Fraco', cat: 'Física', desc: '-1d20 em testes de AGI, FOR e VIG.' },
+    { name: 'Frustrado', cat: 'Mental', desc: '-1d20 em testes de INT e PRE.' },
+    { name: 'Imóvel', cat: 'Física', desc: 'Deslocamento 0m.' },
+    { name: 'Inconsciente', cat: 'Física', desc: 'Indefeso e sem ações.' },
+    { name: 'Indefeso', cat: 'Física', desc: 'Desprevenido, -10 Defesa, falha em Reflexos.' },
+    { name: 'Lento', cat: 'Física', desc: 'Deslocamento reduzido à metade.' },
+    { name: 'Machucado', cat: 'Vital', desc: 'Metade ou menos dos PV máximos.' },
+    { name: 'Morrendo', cat: 'Vital', desc: '0 PV. Morre em 3 rodadas se não estabilizado (Medicina DT 20).' },
+    { name: 'Ofuscado', cat: 'Sentidos', desc: '-1d20 em ataques e Percepção.' },
+    { name: 'Paralisado', cat: 'Física', desc: 'Imóvel e Indefeso.' },
+    { name: 'Pasmo', cat: 'Mental', desc: 'Não pode fazer ações.' },
+    { name: 'Perturbado', cat: 'Mental', desc: 'Metade ou menos da Sanidade máxima.' },
+    { name: 'Enlouquecendo', cat: 'Mental', desc: '0 SAN. Enlouquece em 3 rodadas se não acalmado.' },
+    { name: 'Sangrando', cat: 'Física', desc: '1d6 PV/turno; Fortitude DT 15 estanca.' },
+    { name: 'Surdo', cat: 'Sentidos', desc: '-2d20 em Iniciativa.' },
+    { name: 'Vulnerável', cat: 'Física', desc: '-2 em Defesa.' }
+  ];
+
+  const MISSION_TABLES = {
+    sujeito: ['Cultista ambicioso', 'Grupo ocultista secreto', 'Cientista obcecado', 'Criatura antiga desperta', 'Agente desertor da Ordem', 'Empresário influente', 'Político corrupto', 'Entidade recém-manifestada'],
+    acao: ['Sequestrar civis para sacrifício', 'Roubar artefato paranormal', 'Abrir fenda na Membrana', 'Assassinar testemunhas-chave', 'Realizar ritual proibido', 'Contaminar abastecimento local', 'Ocultar massacre recente', 'Invocar uma criatura poderosa', 'Chantagear autoridade', 'Manipular frequência de rádio/TV'],
+    local: ['Hospital abandonado', 'Mansão isolada', 'Estação de metrô desativada', 'Laboratório subterrâneo', 'Igreja antiga', 'Floresta densa', 'Navio cargueiro', 'Prédio corporativo à noite', 'Cemitério histórico', 'Fábrica desativada', 'Universidade antiga', 'Hotel decadente', 'Galeria de arte', 'Bunker militar', 'Orfanato fechado', 'Torre de transmissão', 'Túnel ferroviário', 'Teatro abandonado', 'Fazenda isolada', 'Delegacia de interior'],
+    aliado: ['Informante local assustado', 'Veterano aposentado da Ordem', 'Jornalista investigativo', 'Sobrevivente traumatizado'],
+    objeto: ['Diário criptografado', 'Relíquia menor amaldiçoada', 'Pendrive com gravações', 'Chave ritualística de bronze', 'Mapa de linhas ley', 'Frasco de lodo escuro'],
+    evento: ['Tempestade elétrica repentina', 'Blefe ou traição de um contato', 'Polícia local cerca o perímetro', 'Falta de energia total', 'Aparição de civis inocentes', 'Membrana enfraquece subitamente', 'Incêndio começa a se espalhar', 'Reforços inimigos chegam', 'Rádio capta vozes do Outro Lado', 'Passagem secreta desaba', 'Neblina densa cobre a área', 'Alarme silencioso dispara']
+  };
+
+  const NPC_TABLES = {
+    faixa: ['Jovem (18–25)', 'Adulto (26–45)', 'Meia-idade (46–60)', 'Idoso (61+)'],
+    nomes: ['Arthur', 'Beatriz', 'Camila', 'Daniel', 'Eduardo', 'Fernanda', 'Gabriel', 'Helena', 'Igor', 'Juliana', 'Lucas', 'Mariana', 'Nicolas', 'Olívia', 'Pedro', 'Rafael', 'Sofia', 'Thiago', 'Valentina', 'Yuri'],
+    sobrenomes: ['Almeida', 'Barbosa', 'Cardoso', 'Dias', 'Ferreira', 'Gomes', 'Lima', 'Martins', 'Nogueira', 'Oliveira', 'Pereira', 'Ribeiro', 'Silva', 'Souza', 'Torres'],
+    aparencia: ['Cicatriz no rosto', 'Olheiras profundas', 'Usa óculos grossos', 'Tatuagens discretas', 'Roupa social impecável', 'Jaqueta de couro gasta', 'Manca levemente', 'Cabelo platinado', 'Sempre com fones', 'Olhar constantemente alerta', 'Mãos trêmulas', 'Postura militar rígida', 'Voz rouca e baixa', 'Usa um anel antigo', 'Carrega mochila pesada', 'Sotaque marcante', 'Sorriso nervoso', 'Cheiro forte de café/cigarro', 'Pele muito pálida', 'Curativo recente no braço'],
+    personalidade: ['Paranoico e desconfiado', 'Calmo até demais', 'Irônico e sarcástico', 'Prestativo e ansioso', 'Frio e calculista', 'Supersticioso', 'Cético teimoso', 'Curioso sem limites', 'Protetor com inocentes', 'Ambicioso e pragmático', 'Melancólico', 'Impulsivo', 'Meticuloso e perfeccionista', 'Cansado da vida', 'Devoto e rígido', 'Comunicativo e tagarela', 'Silencioso e observador', 'Rancoroso', 'Corajoso mas imprudente', 'Esconde um grande segredo']
+  };
+
+  // =========================================================================
+  // 2. STATE & PERSISTENCE
+  // =========================================================================
+  const STORAGE_KEY = 'ordo_realitas_vtt_v2';
+
+  function createDefaultAgent(overrides = {}) {
+    return Object.assign({
+      id: 'ag_' + Math.random().toString(36).slice(2, 9),
+      name: 'Novo Agente',
+      player: 'Jogador',
+      age: 26,
+      origin: 'Investigador',
+      classe: 'Especialista',
+      nex: 5,
+      trail: '',
+      patent: 'Recruta',
+      attrs: { FOR: 1, AGI: 2, INT: 3, PRE: 2, VIG: 1 },
+      pvCur: null, peCur: null, sanCur: null,
+      defBonus: 0, speed: 9,
+      trainedSkills: { 'Investigação': 5, 'Percepção': 5, 'Pontaria': 5, 'Furtividade': 5, 'Reflexos': 5, 'Ocultismo': 5, 'Tecnologia': 5, 'Vontade': 5, 'Medicina': 5 },
+      powers: ['Faro para Pistas (Origem)'],
+      rituals: [],
+      inventory: [
+        { id: 'inv1', name: 'Pistola', cat: 1, spaces: 1, qty: 1, isWeapon: true, dmg: '1d12', crit: '18', skill: 'Pontaria' },
+        { id: 'inv2', name: 'Proteção Leve', cat: 1, spaces: 2, qty: 1, isArmor: true, def: 5 },
+        { id: 'inv3', name: 'Munição (Balas Curtas)', cat: 0, spaces: 1, qty: 1 }
+      ],
+      conditions: [],
+      portrait: null,
+      notes: ''
+    }, overrides);
+  }
+
+  function getInitialState() {
+    const sample1 = createDefaultAgent({
+      id: 'ag_kael', name: 'Kaelen Vance', player: 'Rick', age: 29, origin: 'Policial', classe: 'Combatente', nex: 15, trail: 'Operações Especiais', patent: 'Operador',
+      attrs: { FOR: 2, AGI: 3, INT: 1, PRE: 1, VIG: 2 },
+      trainedSkills: { 'Percepção': 5, 'Pontaria': 5, 'Luta': 5, 'Fortitude': 5, 'Iniciativa': 5, 'Reflexos': 5 },
+      powers: ['Patrulha (+2 Defesa)', 'Ataque Especial', 'Iniciativa Aprimorada (10%)', 'Tiro Certeiro'],
+      inventory: [
+        { id: 'i1', name: 'Submetralhadora', cat: 1, spaces: 1, qty: 1, isWeapon: true, dmg: '2d6', crit: '19/x3', skill: 'Pontaria' },
+        { id: 'i2', name: 'Katana', cat: 1, spaces: 2, qty: 1, isWeapon: true, dmg: '1d10', crit: '19', skill: 'Luta' },
+        { id: 'i3', name: 'Proteção Leve', cat: 1, spaces: 2, qty: 1, isArmor: true, def: 5 }
+      ]
+    });
+    const sample2 = createDefaultAgent({
+      id: 'ag_lyra', name: 'Lyra Morais', player: 'Convidado', age: 24, origin: 'Universitário', classe: 'Ocultista', nex: 15, trail: 'Conduíte', patent: 'Operador',
+      attrs: { FOR: 0, AGI: 2, INT: 3, PRE: 3, VIG: 1 },
+      trainedSkills: { 'Atualidades': 5, 'Investigação': 5, 'Ocultismo': 5, 'Vontade': 5, 'Ciências': 5, 'Percepção': 5, 'Intuição': 5 },
+      powers: ['Dedicação (Origem)', 'Escolhido pelo Outro Lado', 'Ampliar Ritual (10%)', 'Ritual Predileto (Cicatrização)'],
+      rituals: ['Cicatrização', 'Perturbação', 'Eletrocussão', 'Cinerária'],
+      inventory: [
+        { id: 'i4', name: 'Componentes Ritualísticos', cat: 0, spaces: 1, qty: 2 },
+        { id: 'i5', name: 'Punhal', cat: 0, spaces: 1, qty: 1, isWeapon: true, dmg: '1d4', crit: 'x3', skill: 'Luta' }
+      ]
+    });
+
+    const base = {
+      session: {
+        entered: false,
+        role: null,
+        campaignName: 'Nova Campanha',
+        roomCode: 'ORDO-' + Math.random().toString(36).slice(2, 6).toUpperCase(),
+        roomPass: '',
+        playerName: '',
+        linkedCharId: null,
+        cloudMode: 'supabase',
+        supabaseUrl: 'https://gtnzfppfeyscqvfliury.supabase.co',
+        supabaseKey: 'sb_publishable_BV7P68XWKDa4DECMrNYAHw_9bb32MO6',
+        syncStatus: 'online'
+      },
+      activeTab: 'sheet',
+      sheetSubTab: 'skills',
+      compendiumSubTab: 'origins',
+      compendiumSearch: '',
+      compendiumFilter: 'all',
+      characters: [sample1, sample2],
+      activeCharId: sample1.id,
+      vtt: {
+        preset: 'porao',
+        bgImage: null,
+        tool: 'move',
+        gridSize: 44,
+        showGrid: true,
+        roomCode: 'ORDO-' + Math.random().toString(36).slice(2, 6).toUpperCase(),
+        zoom: 1,
+        panX: 0,
+        panY: 0,
+        tokens: [
+          { id: 't_kael', combatantId: 'c_1', charId: 'ag_kael', name: 'Kaelen', gx: 3, gy: 5, size: 1, hidden: false, color: '#10b981', type: 'agent', pv: 34, pvMax: 34 },
+          { id: 't_lyra', combatantId: null, charId: 'ag_lyra', name: 'Lyra', gx: 4, gy: 6, size: 1, hidden: false, color: '#818cf8', type: 'agent', pv: 24, pvMax: 24 },
+          { id: 't_zumbi', combatantId: 'c_2', charId: null, name: 'Zumbi', gx: 10, gy: 4, size: 1, hidden: false, color: '#ef4444', type: 'threat', pv: 45, pvMax: 45 }
+        ],
+        pings: [],
+        fogCells: []
+      },
+      gm: {
+        membrane: 'Danificada',
+        round: 1,
+        turnIndex: 0,
+        combatants: [
+          { id: 'c_1', name: 'Kaelen Vance', type: 'agent', init: 19, pv: 34, pvMax: 34, pe: 9, peMax: 9, san: 18, sanMax: 18, def: 20, nex: 15, vd: 0, conditions: [] },
+          { id: 'c_2', name: 'Zumbi de Sangue #1', type: 'threat', init: 12, pv: 45, pvMax: 45, pe: 0, peMax: 0, san: 0, sanMax: 0, def: 17, nex: 0, vd: 10, conditions: [] }
+        ],
+        investigation: {
+          urgencyMax: 5, urgencyLeft: 5,
+          clues: [
+            { id: 'cl1', title: 'Símbolo de Sangue no porão', type: 'Básica', found: true },
+            { id: 'cl2', title: 'Registro de áudio distorcido', type: 'Complementar', found: false }
+          ]
+        },
+        generatedMission: null,
+        generatedNpc: null
+      },
+      diceLog: []
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && Array.isArray(parsed.characters) && parsed.characters.length > 0) {
+          const merged = Object.assign(base, parsed);
+          merged.session = Object.assign({}, base.session, parsed.session || {});
+          if (!merged.session.supabaseUrl) merged.session.supabaseUrl = base.session.supabaseUrl;
+          if (!merged.session.supabaseKey) merged.session.supabaseKey = base.session.supabaseKey;
+          if (merged.session.cloudMode === 'local' && merged.session.supabaseUrl && merged.session.supabaseKey) {
+            merged.session.cloudMode = 'supabase';
+          }
+          return merged;
+        }
+      }
+    } catch (e) {}
+    return base;
+  }
+
+  let state = getInitialState();
+
+  let bc = null;
+  let syncPollTimer = null;
+
+  function initBroadcast() {
+    if (typeof BroadcastChannel === 'undefined') return;
+    try {
+      if (bc) bc.close();
+      const code = (state.session.roomCode || 'ORDO').toUpperCase();
+      bc = new BroadcastChannel('ordo_room_' + code);
+      bc.onmessage = (evt) => {
+        const msg = evt.data;
+        if (!msg || msg.senderRole === state.session.role && msg.senderTab === TAB_UID) return;
+        if (msg.type === 'ROOM_UPDATE' && msg.payload) {
+          applyRemoteRoomState(msg.payload);
+        }
+      };
+    } catch (e) {}
+  }
+
+  const TAB_UID = Math.random().toString(36).slice(2, 8);
+
+  function getRoomPayload() {
+    return {
+      roomCode: (state.session.roomCode || '').toUpperCase(),
+      campaignName: state.session.campaignName || 'Campanha',
+      roomPass: state.session.roomPass || '',
+      characters: state.characters,
+      gm: state.gm,
+      vtt: state.vtt,
+      diceLog: state.diceLog.filter(d => !d.secret).slice(0, 30),
+      updatedAt: new Date().toISOString()
+    };
+  }
+
+  function applyRemoteRoomState(payload) {
+    if (!payload) return;
+    if (Array.isArray(payload.characters) && payload.characters.length > 0) state.characters = payload.characters;
+    if (payload.gm) state.gm = payload.gm;
+    if (payload.vtt) {
+      const keepTool = state.vtt.tool;
+      const keepZoom = state.vtt.zoom;
+      const keepPanX = state.vtt.panX;
+      const keepPanY = state.vtt.panY;
+      state.vtt = Object.assign({}, state.vtt, payload.vtt, { tool: keepTool, zoom: keepZoom, panX: keepPanX, panY: keepPanY });
+    }
+    if (Array.isArray(payload.diceLog)) state.diceLog = payload.diceLog;
+    if (payload.campaignName) state.session.campaignName = payload.campaignName;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    if (state.session.entered) render();
+  }
+
+  async function pushRoomToCloud() {
+    const sess = state.session;
+    if (sess.cloudMode !== 'supabase' || !sess.supabaseUrl || !sess.supabaseKey) return;
+    const baseUrl = sess.supabaseUrl.replace(/\/+$/, '');
+    if (!baseUrl.startsWith('https://')) { sess.syncStatus = 'error'; return; }
+    try {
+      const payload = getRoomPayload();
+      const res = await fetch(`${baseUrl}/rest/v1/ordo_rooms?on_conflict=room_code`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': sess.supabaseKey,
+          'Authorization': 'Bearer ' + sess.supabaseKey,
+          'Prefer': 'resolution=merge-duplicates'
+        },
+        body: JSON.stringify({
+          room_code: payload.roomCode,
+          pass_hash: payload.roomPass,
+          state_json: payload,
+          updated_at: payload.updatedAt
+        })
+      });
+      sess.syncStatus = res.ok ? 'online' : 'error';
+    } catch (e) {
+      sess.syncStatus = 'error';
+    }
+  }
+
+  async function pullRoomFromCloud(showMsg = false) {
+    const sess = state.session;
+    if (sess.cloudMode !== 'supabase' || !sess.supabaseUrl || !sess.supabaseKey) {
+      if (showMsg) showSimpleToast('Modo local ativo. Configure o Supabase no ícone de nuvem.');
+      return false;
+    }
+    const baseUrl = sess.supabaseUrl.replace(/\/+$/, '');
+    if (!baseUrl.startsWith('https://')) return false;
+    try {
+      const code = encodeURIComponent((sess.roomCode || '').toUpperCase());
+      const res = await fetch(`${baseUrl}/rest/v1/ordo_rooms?room_code=eq.${code}&select=state_json,pass_hash`, {
+        headers: {
+          'apikey': sess.supabaseKey,
+          'Authorization': 'Bearer ' + sess.supabaseKey
+        }
+      });
+      if (!res.ok) { sess.syncStatus = 'error'; if (showMsg) showSimpleToast('Erro ao buscar sala no Supabase.'); return false; }
+      const rows = await res.json();
+      if (!rows || rows.length === 0) {
+        if (showMsg) showSimpleToast('Sala ainda não encontrada na nuvem.');
+        return false;
+      }
+      const row = rows[0];
+      if (sess.role === 'agent' && row.pass_hash && row.pass_hash !== (sess.roomPass || '')) {
+        if (showMsg) showSimpleToast('Senha da sala incorreta.');
+        return false;
+      }
+      sess.syncStatus = 'online';
+      applyRemoteRoomState(row.state_json);
+      if (showMsg) showSimpleToast('Sala sincronizada da nuvem!');
+      return true;
+    } catch (e) {
+      sess.syncStatus = 'error';
+      if (showMsg) showSimpleToast('Sem conexão com o Supabase.');
+      return false;
+    }
+  }
+
+  function startCloudPolling() {
+    if (syncPollTimer) clearInterval(syncPollTimer);
+    if (state.session.cloudMode === 'supabase' && state.session.entered && state.session.role === 'agent') {
+      syncPollTimer = setInterval(() => pullRoomFromCloud(false), 5000);
+    }
+  }
+
+  let pushDebounce = null;
+  function saveState(skipBroadcast = false) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    if (!skipBroadcast && state.session && state.session.entered) {
+      if (bc) {
+        try { bc.postMessage({ type: 'ROOM_UPDATE', senderRole: state.session.role, senderTab: TAB_UID, payload: getRoomPayload() }); } catch (e) {}
+      }
+      if (state.session.cloudMode === 'supabase' && state.session.role === 'gm') {
+        clearTimeout(pushDebounce);
+        pushDebounce = setTimeout(pushRoomToCloud, 600);
+      }
+    }
+  }
+
+  function openCloudModal() {
+    const sess = state.session;
+    const sql = `CREATE TABLE IF NOT EXISTS ordo_rooms (
+  room_code TEXT PRIMARY KEY,
+  pass_hash TEXT DEFAULT '',
+  state_json JSONB NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT now()
+);
+ALTER TABLE ordo_rooms ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "acesso_publico_sala" ON ordo_rooms
+  FOR ALL USING (true) WITH CHECK (true);`;
+
+    openModal(`
+      <div class="p-4 border-b border-[#222836] flex items-center justify-between">
+        <h3 class="font-bold text-base flex items-center gap-2"><i data-lucide="cloud" class="w-4 h-4 text-indigo-400"></i>Nuvem da Mesa (Supabase)</h3>
+        <button id="m-close" class="p-1 text-zinc-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-4 space-y-3 overflow-y-auto text-xs">
+        <p class="text-zinc-300">Configure pelo navegador do tablet ou PC em <b>supabase.com</b> (plano gratuito). Enquanto não conectar, a sincronização funciona instantaneamente entre abas do mesmo aparelho.</p>
+        <div class="grid grid-cols-1 gap-2.5">
+          <div>
+            <label class="text-[11px] text-zinc-400">Modo de Conexão</label>
+            <select id="cl-mode" class="w-full mt-0.5 bg-[#0b0d13] border border-[#222836] rounded-lg px-2.5 py-2 text-xs">
+              <option value="local" ${sess.cloudMode==='local'?'selected':''}>Local (este aparelho / múltiplas abas)</option>
+              <option value="supabase" ${sess.cloudMode==='supabase'?'selected':''}>Supabase Cloud (online com amigos)</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-[11px] text-zinc-400">Project URL (HTTPS)</label>
+            <input id="cl-url" value="${escapeHtml(sess.supabaseUrl)}" placeholder="https://seu-projeto.supabase.co" class="w-full mt-0.5 bg-[#0b0d13] border border-[#222836] rounded-lg px-2.5 py-2 text-xs font-mono" />
+          </div>
+          <div>
+            <label class="text-[11px] text-zinc-400">Anon Public Key</label>
+            <input id="cl-key" value="${escapeHtml(sess.supabaseKey)}" placeholder="eyJhbGciOiJIUzI1NiIs..." class="w-full mt-0.5 bg-[#0b0d13] border border-[#222836] rounded-lg px-2.5 py-2 text-xs font-mono" />
+          </div>
+        </div>
+        <div class="space-y-1.5 pt-1">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-zinc-300">SQL da tabela (cole no SQL Editor do Supabase)</span>
+            <button id="cl-copy-sql" class="text-indigo-400 hover:text-indigo-300 font-medium">Copiar SQL</button>
+          </div>
+          <pre class="p-2.5 rounded-xl bg-[#0b0d13] border border-[#222836] text-[10px] font-mono text-zinc-300 overflow-x-auto">${escapeHtml(sql)}</pre>
+        </div>
+        <div class="flex flex-wrap justify-end gap-2 pt-1">
+          <button id="cl-pull" class="px-3 py-2 rounded-lg bg-[#1c2130] hover:bg-[#252c3f] font-medium">Puxar da Nuvem</button>
+          <button id="cl-save" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 font-semibold text-white">Salvar Configuração</button>
+        </div>
+      </div>
+    `);
+    document.getElementById('m-close').addEventListener('click', closeModal);
+    document.getElementById('cl-copy-sql').addEventListener('click', () => fallbackCopy(sql));
+    document.getElementById('cl-pull').addEventListener('click', async () => {
+      await pullRoomFromCloud(true);
+    });
+    document.getElementById('cl-save').addEventListener('click', async () => {
+      state.session.cloudMode = document.getElementById('cl-mode').value;
+      state.session.supabaseUrl = document.getElementById('cl-url').value.trim();
+      state.session.supabaseKey = document.getElementById('cl-key').value.trim();
+      saveState(true);
+      startCloudPolling();
+      closeModal();
+      render();
+      if (state.session.cloudMode === 'supabase') {
+        if (state.session.role === 'gm') {
+          await pushRoomToCloud();
+          showSimpleToast(state.session.syncStatus === 'online' ? 'Sala publicada no Supabase!' : 'Verifique a URL e a chave do Supabase.');
+        } else {
+          await pullRoomFromCloud(true);
+        }
+      } else {
+        showSimpleToast('Modo local ativado.');
+      }
+    });
+  }
+
+  // =========================================================================
+  // 3. CALCULATION ENGINE (v1.0)
+  // =========================================================================
+  function calcStats(char) {
+    const cls = CLASSES[char.classe] || CLASSES.Especialista;
+    const nex = Number(char.nex) || 0;
+    const steps = nex === 0 ? 0 : Math.max(0, Math.floor(nex / 5) - 1);
+    const vig = Number(char.attrs.VIG) || 0;
+    const pre = Number(char.attrs.PRE) || 0;
+    const agi = Number(char.attrs.AGI) || 0;
+    const forca = Number(char.attrs.FOR) || 0;
+
+    let pvMax = cls.pvInit + vig + steps * (cls.pvPerStep + vig);
+    let peMax = cls.peInit + pre + steps * (cls.pePerStep + pre);
+    let sanMax = cls.sanInit + steps * cls.sanPerStep;
+    let peLimit = nex === 0 ? 1 : (nex === 99 ? 20 : Math.floor(nex / 5));
+
+    if (char.classe === 'Mundano' || nex === 0) {
+      pvMax = 8 + vig; peMax = 1 + pre; sanMax = 8; peLimit = 1;
+    }
+    if (char.origin === 'Desgarrado') pvMax += Math.floor(nex / 5);
+    if (char.origin === 'Vítima') sanMax += Math.floor(nex / 5);
+    if (char.origin === 'Universitário') {
+      const oddSteps = nex >= 15 ? Math.floor((nex - 5) / 10) : 0;
+      peMax += 1 + oddSteps; peLimit += 1;
+    }
+    if (char.origin === 'Cultista Arrependido') sanMax = Math.floor(sanMax / 2);
+
+    let armorDef = 0, totalSpaces = 0;
+    const catCounts = { 1: 0, 2: 0, 3: 0, 4: 0 };
+    (char.inventory || []).forEach(item => {
+      const q = Number(item.qty) || 1;
+      totalSpaces += (Number(item.spaces) || 0) * q;
+      const mods = item.mods || [];
+      const curses = item.curses || [];
+      const modDefBonus = mods.some(m => m.includes('Reforçada')) ? 2 : 0;
+      const modSpaceBonus = mods.some(m => m.includes('Reforçada')) ? 1 : 0;
+      if (modSpaceBonus) totalSpaces += modSpaceBonus * q;
+      if (item.isArmor) armorDef += (Number(item.def) || 0) + modDefBonus;
+      const baseCat = Number(item.cat) || 0;
+      const curseCat = curses.length > 0 ? (2 + Math.max(0, curses.length - 1)) : 0;
+      const c = Math.min(4, baseCat + mods.length + curseCat);
+      if (c >= 1 && c <= 4) catCounts[c] += q;
+    });
+
+    const originDef = char.origin === 'Policial' ? 2 : 0;
+    const defTotal = 10 + agi + armorDef + originDef + (Number(char.defBonus) || 0);
+    const carryMax = forca === 0 ? 2 : forca * 5;
+    const overloaded = totalSpaces > carryMax;
+    const dtRituais = 10 + peLimit + pre;
+    const attrSum = forca + agi + (Number(char.attrs.INT) || 0) + pre + vig;
+    const expectedAttrPoints = 9 + (nex >= 20 ? 1 : 0) + (nex >= 50 ? 1 : 0) + (nex >= 80 ? 1 : 0) + (nex >= 95 ? 1 : 0);
+
+    return {
+      pvMax: Math.max(1, pvMax), peMax: Math.max(1, peMax), sanMax: Math.max(1, sanMax),
+      peLimit, defTotal, carryMax, totalSpaces, overloaded, dtRituais, catCounts, attrSum, expectedAttrPoints
+    };
+  }
+
+  function getActiveChar() {
+    return state.characters.find(c => c.id === state.activeCharId) || state.characters[0];
+  }
+
+  function rollCriticalDmg(label, dmgExpr, critStr) {
+    const multMatch = String(critStr || 'x2').match(/x(\d+)/i);
+    const mult = multMatch ? Math.max(2, parseInt(multMatch[1], 10)) : 2;
+    const clean = String(dmgExpr || '1d6').split('/')[0].replace(/\s+/g, '').toLowerCase();
+    const m = clean.match(/^(\d+)d(\d+)([+-]\d+)?$/);
+    if (!m) return rollCustomExpr(`CRÍTICO x${mult}: ${label}`, clean);
+    const count = parseInt(m[1], 10) * mult;
+    const sides = parseInt(m[2], 10);
+    const mod = m[3] ? parseInt(m[3], 10) : 0;
+    const expr = `${count}d${sides}${mod > 0 ? '+' + mod : (mod < 0 ? mod : '')}`;
+    return rollCustomExpr(`CRÍTICO x${mult}: ${label}`, expr);
+  }
+
+  function getRitualExtraCost(ritual, mode) {
+    const base = [0, 1, 3, 6, 10][ritual.circle] || 1;
+    if (!mode || mode === 'normal' || !ritual.upgrades || ritual.upgrades === '-') return { total: base, label: 'Normal' };
+    const up = ritual.upgrades;
+    if (mode === 'discente') {
+      const dm = up.match(/Discente \(\+(\d+)\s*PE\)/i);
+      const extra = dm ? parseInt(dm[1], 10) : 2;
+      return { total: base + extra, label: `Discente (+${extra} PE)` };
+    }
+    if (mode === 'verdadeiro') {
+      const vm = up.match(/Verdadeiro \(\+(\d+)\s*PE\)/i);
+      const extra = vm ? parseInt(vm[1], 10) : 5;
+      return { total: base + extra, label: `Verdadeiro (+${extra} PE)` };
+    }
+    return { total: base, label: 'Normal' };
+  }
+
+  function syncCombatantToTokens(combatant) {
+    if (!combatant) return;
+    (state.vtt.tokens || []).forEach(t => {
+      if (t.combatantId === combatant.id) {
+        t.pv = combatant.pv;
+        t.pvMax = combatant.pvMax;
+      }
+    });
+  }
+
+  function syncAllCombatToVtt() {
+    const existingIds = new Set((state.vtt.tokens || []).map(t => t.combatantId).filter(Boolean));
+    let added = 0;
+    state.gm.combatants.forEach((c, idx) => {
+      const found = state.vtt.tokens.find(t => t.combatantId === c.id);
+      if (found) {
+        found.pv = c.pv;
+        found.pvMax = c.pvMax;
+        found.name = c.name.split(' ')[0];
+      } else if (!existingIds.has(c.id)) {
+        const matchChar = state.characters.find(ch => ch.name === c.name);
+        state.vtt.tokens.push({
+          id: 't_' + Date.now() + '_' + idx,
+          combatantId: c.id,
+          charId: matchChar ? matchChar.id : null,
+          name: c.name.split(' ')[0],
+          gx: c.type === 'agent' ? 2 + (idx % 4) : 10 + (idx % 3),
+          gy: 2 + Math.floor(idx / 2) % 7,
+          size: 1,
+          hidden: false,
+          color: c.type === 'agent' ? '#10b981' : '#ef4444',
+          type: c.type,
+          pv: c.pv,
+          pvMax: c.pvMax
+        });
+        added++;
+      }
+    });
+    saveState();
+    return added;
+  }
+
+  // =========================================================================
+  // 4. DICE ENGINE & TOAST
+  // =========================================================================
+  let toastTimer = null;
+
+  function rollD20Test(label, attrVal, bonus = 0, isSecret = false) {
+    const n = Number(attrVal) || 0;
+    const count = n <= 0 ? 2 : n;
+    const rolls = [];
+    for (let i = 0; i < count; i++) rolls.push(Math.floor(Math.random() * 20) + 1);
+    const kept = n <= 0 ? Math.min(...rolls) : Math.max(...rolls);
+    const total = kept + (Number(bonus) || 0);
+    const mode = n <= 0 ? '2d20 (menor)' : `${count}d20 (maior)`;
+    const entry = {
+      id: Date.now() + Math.random(),
+      time: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+      label, mode, rolls, kept, mod: bonus, total,
+      isNat20: kept === 20, isNat1: kept === 1, secret: !!isSecret
+    };
+    state.diceLog.unshift(entry);
+    if (state.diceLog.length > 30) state.diceLog.pop();
+    saveState();
+    showRollToast(entry);
+    if (state.activeTab === 'roller') render();
+    return entry;
+  }
+
+  function rollCustomExpr(label, expr) {
+    const clean = (expr || '1d20').replace(/\s+/g, '').toLowerCase();
+    const match = clean.match(/^(\d+)d(\d+)([+-]\d+)?$/);
+    if (!match) { showSimpleToast('Expressão inválida. Use 2d6+3.'); return null; }
+    const count = Math.min(50, Math.max(1, parseInt(match[1], 10)));
+    const sides = Math.min(1000, Math.max(2, parseInt(match[2], 10)));
+    const mod = match[3] ? parseInt(match[3], 10) : 0;
+    const rolls = [];
+    let sum = 0;
+    for (let i = 0; i < count; i++) { const r = Math.floor(Math.random() * sides) + 1; rolls.push(r); sum += r; }
+    const total = sum + mod;
+    const entry = {
+      id: Date.now() + Math.random(),
+      time: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+      label, mode: clean, rolls, kept: sum, mod, total, isNat20: false, isNat1: false
+    };
+    state.diceLog.unshift(entry);
+    if (state.diceLog.length > 30) state.diceLog.pop();
+    saveState();
+    showRollToast(entry);
+    if (state.activeTab === 'roller') render();
+    return entry;
+  }
+
+  function showRollToast(entry) {
+    const el = document.getElementById('dice-toast');
+    const badge = entry.isNat20
+      ? '<span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">20 NATURAL!</span>'
+      : (entry.isNat1 ? '<span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-red-500/20 text-red-300 border border-red-500/40">1 NATURAL</span>' : '');
+    el.innerHTML = `
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div class="text-xs font-semibold text-zinc-400 truncate">${escapeHtml(entry.label)} • ${entry.mode}</div>
+          <div class="flex items-center gap-2 mt-1">
+            <span class="text-2xl font-extrabold text-white">${entry.total}</span>
+            ${badge}
+          </div>
+          <div class="text-xs text-zinc-400 mt-1">Dados: [${entry.rolls.join(', ')}] ${entry.mod >= 0 ? '+' : ''}${entry.mod}</div>
+        </div>
+        <button id="close-toast" class="text-zinc-500 hover:text-zinc-200 p-1"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+    `;
+    el.classList.remove('hidden');
+    if (window.lucide) lucide.createIcons({ root: el });
+    el.querySelector('#close-toast').addEventListener('click', () => el.classList.add('hidden'));
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add('hidden'), 6000);
+  }
+
+  function showSimpleToast(msg) {
+    const el = document.getElementById('dice-toast');
+    el.innerHTML = `<div class="flex items-center justify-between gap-3 text-sm text-zinc-200"><span>${escapeHtml(msg)}</span><button id="close-toast" class="text-zinc-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button></div>`;
+    el.classList.remove('hidden');
+    if (window.lucide) lucide.createIcons({ root: el });
+    el.querySelector('#close-toast').addEventListener('click', () => el.classList.add('hidden'));
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add('hidden'), 4000);
+  }
+
+  // =========================================================================
+  // 5. MODAL HELPERS
+  // =========================================================================
+  function openModal(html) {
+    const backdrop = document.getElementById('modal-backdrop');
+    const box = document.getElementById('modal-box');
+    box.innerHTML = html;
+    backdrop.classList.remove('hidden');
+    backdrop.classList.add('flex');
+    if (window.lucide) lucide.createIcons({ root: box });
+  }
+
+  function closeModal() {
+    const backdrop = document.getElementById('modal-backdrop');
+    backdrop.classList.add('hidden');
+    backdrop.classList.remove('flex');
+  }
+
+  document.getElementById('modal-backdrop').addEventListener('click', (e) => {
+    if (e.target.id === 'modal-backdrop') closeModal();
+  });
+
+  function openIOModal() {
+    const payload = JSON.stringify({ characters: state.characters, gm: state.gm, vtt: { preset: state.vtt.preset, tokens: state.vtt.tokens } }, null, 2);
+    openModal(`
+      <div class="p-4 border-b border-[#222836] flex items-center justify-between">
+        <h3 class="font-bold text-base">Importar / Exportar JSON</h3>
+        <button id="m-close" class="p-1 text-zinc-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-4 space-y-3 overflow-y-auto">
+        <p class="text-xs text-zinc-400">Exporte o estado completo das fichas, combate e mesa virtual para backup ou envio aos amigos.</p>
+        <textarea id="io-json-text" class="w-full h-56 rounded-xl bg-[#0b0d13] border border-[#222836] p-3 text-xs font-mono text-zinc-200 focus:outline-none focus:border-indigo-500">${escapeHtml(payload)}</textarea>
+        <div class="flex flex-wrap gap-2 justify-end">
+          <button id="io-copy" class="px-3 py-2 rounded-lg bg-[#1c2130] hover:bg-[#252c3f] text-xs font-medium flex items-center gap-1.5"><i data-lucide="copy" class="w-4 h-4"></i>Copiar JSON</button>
+          <button id="io-download" class="px-3 py-2 rounded-lg bg-[#1c2130] hover:bg-[#252c3f] text-xs font-medium flex items-center gap-1.5"><i data-lucide="download" class="w-4 h-4"></i>Baixar .json</button>
+          <button id="io-import" class="px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white flex items-center gap-1.5"><i data-lucide="upload" class="w-4 h-4"></i>Importar JSON</button>
+        </div>
+      </div>
+    `);
+    document.getElementById('m-close').addEventListener('click', closeModal);
+    document.getElementById('io-copy').addEventListener('click', () => {
+      const txt = document.getElementById('io-json-text').value;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showSimpleToast('JSON copiado!')).catch(() => fallbackCopy(txt));
+      } else fallbackCopy(txt);
+    });
+    document.getElementById('io-download').addEventListener('click', () => {
+      const txt = document.getElementById('io-json-text').value;
+      const blob = new Blob([txt], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'ordo_realitas_mesa.json';
+      a.click();
+    });
+    document.getElementById('io-import').addEventListener('click', () => {
+      try {
+        const parsed = JSON.parse(document.getElementById('io-json-text').value);
+        if (parsed.characters && Array.isArray(parsed.characters) && parsed.characters.length > 0) {
+          state.characters = parsed.characters;
+          state.activeCharId = parsed.characters[0].id;
+        }
+        if (parsed.gm) state.gm = Object.assign(state.gm, parsed.gm);
+        if (parsed.vtt) state.vtt = Object.assign(state.vtt, parsed.vtt);
+        saveState(); closeModal(); render();
+        showSimpleToast('Dados importados com sucesso!');
+      } catch (err) { showSimpleToast('Erro ao ler JSON.'); }
+    });
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showSimpleToast('JSON copiado!'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  // =========================================================================
+  // 6. VIEW RENDERERS (C.R.I.S.-INSPIRED DOSSIER + VTT)
+  // =========================================================================
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function elementBadge(el) {
+    const primary = (el || 'Realidade').split('/')[0];
+    return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border el-${primary}">${escapeHtml(el)}</span>`;
+  }
+
+  function renderLobby() {
+    const sess = state.session;
+    return `
+      <div class="max-w-4xl mx-auto py-4 sm:py-8 space-y-6">
+        <div class="text-center space-y-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-xs font-semibold">
+            <i data-lucide="shield" class="w-3.5 h-3.5"></i> Ordo Realitas • Acesso à Sala
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Escolha como entrar na campanha</h1>
+          <p class="text-xs sm:text-sm text-zinc-400 max-w-xl mx-auto">O <b>Mestre</b> cria a sala e controla ameaças, névoa e combate. Os <b>Agentes</b> entram com o código da sala para acessar sua ficha e mover apenas seu token.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Mestre Card -->
+          <div class="dossier-panel rounded-2xl p-5 space-y-4 border-indigo-500/30">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-xl bg-indigo-600/20 border border-indigo-500/40 flex items-center justify-center text-indigo-300">
+                <i data-lucide="crown" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h2 class="font-bold text-base text-white">Versão do Mestre</h2>
+                <p class="text-xs text-zinc-400">Criar ou reabrir sala da campanha</p>
+              </div>
+            </div>
+            <div class="space-y-2.5 text-xs">
+              <div>
+                <label class="text-[11px] text-zinc-400">Nome da Campanha</label>
+                <input id="lob-gm-camp" value="${escapeHtml(sess.campaignName)}" class="w-full mt-0.5 bg-[#0b0d13] border border-[#222836] rounded-lg px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:border-indigo-500" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="text-[11px] text-zinc-400">Código da Sala</label>
+                  <div class="flex gap-1 mt-0.5">
+                    <input id="lob-gm-code" value="${escapeHtml(sess.roomCode)}" class="w-full bg-[#0b0d13] border border-[#222836] rounded-lg px-2.5 py-2 text-xs font-mono font-bold text-indigo-300 uppercase" />
+                    <button id="lob-gen-code" title="Gerar código" class="px-2 rounded-lg bg-[#1c2130] hover:bg-[#252c3f] text-zinc-300"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i></button>
+                  </div>
+                </div>
+                <div>
+                  <label class="text-[11px] text-zinc-400">Senha (opcional)</label>
+                  <input id="lob-gm-pass" type="password" value="${escapeHtml(sess.roomPass)}" placeholder="Sem senha" class="w-full mt-0.5 bg-[#0b0d13] border border-[#222836] rounded-lg px-2.5 py-2 text-xs" />
+                </div>
+              </div>
+            </div>
+            <button id="lob-enter-gm" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-bold text-white flex items-center justify-center gap-2 transition">
+              <i data-lucide="shield-alert" class="w-4 h-4"></i> Criar / Abrir Sala como Mestre
+            </button>
+          </div>
+
+          <!-- Agente Card -->
+          <div class="dossier-panel rounded-2xl p-5 space-y-4 border-emerald-500/25">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-xl bg-emerald-600/20 border border-emerald-500/40 flex items-center justify-center text-emerald-300">
+                <i data-lucide="user-check" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h2 class="font-bold text-base text-white">Versão do Agente</h2>
+                <p class="text-xs text-zinc-400">Entrar em uma campanha existente</p>
+              </div>
+            </div>
+            <div class="space-y-2.5 text-xs">
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="text-[11px] text-zinc-400">Código da Sala</label>
+                  <input id="lob-ag-code" value="${escapeHtml(sess.roomCode)}" class="w-full mt-0.5 bg-[#0b0d13] border border-[#222836] rounded-lg px-2.5 py-2 text-xs font-mono font-bold text-emerald-300 uppercase" />
+                </div>
+                <div>
+                  <label class="text-[11px] text-zinc-400">Senha da Sala</label>
+                  <input id="lob-ag-pass" type="password" value="${escapeHtml(sess.roomPass)}" placeholder="Se houver" class="w-full mt-0.5 bg-[#0b0d13] border border-[#222836] rounded-lg px-2.5 py-2 text-xs" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="text-[11px] text-zinc-400">Seu Nome</label>
+                  <input id="lob-ag-name" value="${escapeHtml(sess.playerName || 'Jogador')}" class="w-full mt-0.5 bg-[#0b0d13] border border-[#222836] rounded-lg px-2.5 py-2 text-xs" />
+                </div>
+                <div>
+                  <label class="text-[11px] text-zinc-400">Sua Ficha</label>
+                  <select id="lob-ag-char" class="w-full mt-0.5 bg-[#0b0d13] border border-[#222836] rounded-lg px-2 py-2 text-xs">
+                    ${state.characters.map(c => `<option value="${c.id}" ${c.id === state.activeCharId ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+            </div>
+            <button id="lob-enter-ag" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-sm font-bold text-white flex items-center justify-center gap-2 transition">
+              <i data-lucide="log-in" class="w-4 h-4"></i> Entrar na Sala como Agente
+            </button>
+          </div>
+        </div>
+
+        <div class="dossier-panel rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full ${sess.cloudMode==='supabase' ? 'bg-emerald-400' : 'bg-amber-400'}"></span>
+            <span class="text-zinc-300">${sess.cloudMode==='supabase' ? '<b>Nuvem Supabase</b> configurada (sincroniza online pelo navegador).' : '<b>Modo Local</b> ativo (funciona já em abas deste aparelho; conecte o Supabase para jogar online).'}</span>
+          </div>
+          <button id="lob-open-cloud" class="px-3 py-1.5 rounded-lg bg-[#1c2130] hover:bg-[#252c3f] text-indigo-300 font-semibold flex items-center gap-1.5">
+            <i data-lucide="cloud" class="w-3.5 h-3.5"></i> Configurar Nuvem
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderSheetTab() {
+    const char = getActiveChar();
+    const st = calcStats(char);
+    const pvCur = char.pvCur !== null ? char.pvCur : st.pvMax;
+    const peCur = char.peCur !== null ? char.peCur : st.peMax;
+    const sanCur = char.sanCur !== null ? char.sanCur : st.sanMax;
+    const pvPct = Math.min(100, Math.max(0, Math.round((pvCur / st.pvMax) * 100)));
+    const pePct = Math.min(100, Math.max(0, Math.round((peCur / st.peMax) * 100)));
+    const sanPct = Math.min(100, Math.max(0, Math.round((sanCur / st.sanMax) * 100)));
+    const clsObj = CLASSES[char.classe] || CLASSES.Especialista;
+    const trailNames = Object.keys(clsObj.trails || {});
+    const originObj = ORIGINS.find(o => o.name === char.origin);
+    const patentObj = PATENTS.find(p => p.name === char.patent) || PATENTS[0];
+    const initials = (char.name || 'AG').split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+
+    const attrCards = ['FOR', 'AGI', 'INT', 'PRE', 'VIG'].map(k => `
+      <div class="dossier-inset rounded-xl p-2.5 flex flex-col items-center">
+        <span class="text-[10px] font-bold text-zinc-400 tracking-widest">${k}</span>
+        <div class="flex items-center gap-1.5 my-1">
+          <button data-attr-dec="${k}" class="w-6 h-6 rounded bg-[#1c2130] hover:bg-[#272e42] text-xs font-bold">-</button>
+          <span class="text-xl font-extrabold w-6 text-center text-white">${char.attrs[k]}</span>
+          <button data-attr-inc="${k}" class="w-6 h-6 rounded bg-[#1c2130] hover:bg-[#272e42] text-xs font-bold">+</button>
+        </div>
+        <button data-roll-attr="${k}" class="text-[11px] text-indigo-400 hover:text-indigo-300 flex items-center gap-1 font-medium">
+          <i data-lucide="dices" class="w-3 h-3"></i>Rolar
+        </button>
+      </div>
+    `).join('');
+
+    const skillsHtml = SKILLS.map(sk => {
+      const bonus = Number(char.trainedSkills[sk.name]) || 0;
+      const tierColor = bonus >= 15 ? 'text-amber-300' : bonus >= 10 ? 'text-purple-300' : bonus >= 5 ? 'text-emerald-300' : 'text-zinc-500';
+      return `
+        <div class="flex items-center justify-between gap-2 py-1.5 px-2.5 rounded-lg hover:bg-[#1a1f2c] border border-transparent hover:border-[#2a3142] text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <button data-roll-skill="${sk.name}" class="font-medium text-zinc-100 hover:text-indigo-300 truncate text-left flex items-center gap-1.5" title="${escapeHtml(sk.desc)}">
+              <i data-lucide="dice-5" class="w-3.5 h-3.5 text-zinc-500 shrink-0"></i>
+              <span class="truncate">${sk.name}</span>
+            </button>
+            <span class="text-[10px] text-zinc-500 shrink-0">(${sk.attr})</span>
+          </div>
+          <select data-skill-tier="${sk.name}" class="bg-[#0b0d13] border border-[#222836] rounded px-1.5 py-0.5 text-[11px] ${tierColor} focus:outline-none">
+            <option value="0" ${bonus===0?'selected':''}>+0</option>
+            <option value="5" ${bonus===5?'selected':''}>+5</option>
+            <option value="10" ${bonus===10?'selected':''}>+10</option>
+            <option value="15" ${bonus===15?'selected':''}>+15</option>
+          </select>
+        </div>
+      `;
+    }).join('');
+
+    const inventoryHtml = (char.inventory || []).map(item => {
+      const mods = item.mods || [];
+      const curses = item.curses || [];
+      const effCat = Math.min(4, (Number(item.cat) || 0) + mods.length + (curses.length ? 2 + Math.max(0, curses.length - 1) : 0));
+      const modLabels = [...mods, ...curses].map(m => `<span class="px-1.5 py-0.5 rounded bg-purple-950/50 border border-purple-700/40 text-purple-200 text-[10px]">${escapeHtml(m.split(' (')[0])}</span>`).join('');
+      return `
+      <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl dossier-inset text-xs">
+        <div class="min-w-0 flex-1">
+          <div class="font-semibold text-zinc-100 flex flex-wrap items-center gap-1.5">
+            <span>${escapeHtml(item.name)}</span>
+            <span class="px-1.5 py-0.5 rounded bg-[#1c2130] text-zinc-300 text-[10px]">Cat ${effCat === 0 ? '0' : ['','I','II','III','IV'][effCat]}</span>
+            <span class="text-zinc-400 text-[11px]">${item.spaces + (mods.some(m => m.includes('Reforçada')) ? 1 : 0)} esp.</span>
+            ${modLabels}
+          </div>
+          ${item.isWeapon ? `<div class="text-[11px] text-zinc-400 mt-0.5">Dano: <b class="text-red-300">${escapeHtml(item.dmg)}</b> • Crít: ${escapeHtml(item.crit)}</div>` : ''}
+          ${item.isArmor ? `<div class="text-[11px] text-zinc-400 mt-0.5">Defesa: +${(Number(item.def) || 0) + (mods.some(m => m.includes('Reforçada')) ? 2 : 0)}</div>` : ''}
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          ${(item.isWeapon || item.isArmor) ? `<button data-mod-inv="${item.id}" class="px-2 py-1 rounded bg-purple-950/50 hover:bg-purple-900/60 border border-purple-700/40 text-purple-200 text-[11px]">+ Mod</button>` : ''}
+          ${item.isWeapon ? `<button data-roll-dmg="${item.id}" class="px-2 py-1 rounded bg-red-950/60 hover:bg-red-900/70 border border-red-700/50 text-red-200 text-[11px] font-medium">Dano</button><button data-roll-crit="${item.id}" class="px-2 py-1 rounded bg-amber-950/60 hover:bg-amber-900/70 border border-amber-600/50 text-amber-200 text-[11px] font-semibold">Crít</button>` : ''}
+          <button data-del-inv="${item.id}" class="p-1.5 rounded hover:bg-[#1c2130] text-zinc-500 hover:text-red-400"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+        </div>
+      </div>
+    `;
+    }).join('');
+
+    const ritualsHtml = (char.rituals || []).map(rName => {
+      const r = RITUALS.find(x => x.name === rName) || { name: rName, circle: 1, element: 'Medo', desc: 'Ritual customizado', upgrades: '-' };
+      const baseCost = [0, 1, 3, 6, 10][r.circle] || 1;
+      const hasUp = r.upgrades && r.upgrades !== '-';
+      const hasDisc = hasUp && /Discente/i.test(r.upgrades);
+      const hasVerd = hasUp && /Verdadeiro/i.test(r.upgrades);
+      const safeId = r.name.replace(/[^a-zA-Z0-9]/g, '_');
+      return `
+        <div class="p-3 rounded-xl dossier-inset space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-semibold text-sm text-zinc-100 truncate">${escapeHtml(r.name)}</span>
+              ${elementBadge(r.element)}
+              <span class="text-[11px] text-zinc-400">${r.circle}º (${baseCost} PE)</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
+              <select data-rit-mode="${safeId}" class="bg-[#0b0d13] border border-[#222836] rounded-lg px-1.5 py-1 text-[11px] text-zinc-200">
+                <option value="normal">Normal (${baseCost} PE)</option>
+                ${hasDisc ? `<option value="discente">Discente (${getRitualExtraCost(r,'discente').total} PE)</option>` : ''}
+                ${hasVerd ? `<option value="verdadeiro">Verdadeiro (${getRitualExtraCost(r,'verdadeiro').total} PE)</option>` : ''}
+              </select>
+              <button data-cast-ritual="${escapeHtml(r.name)}" data-rit-id="${safeId}" class="px-2.5 py-1 rounded-lg bg-purple-700/35 hover:bg-purple-600/50 border border-purple-500/40 text-purple-200 text-[11px] font-medium">Conjurar</button>
+              <button data-del-ritual="${escapeHtml(r.name)}" class="p-1 text-zinc-500 hover:text-red-400"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+            </div>
+          </div>
+          <p class="text-xs text-zinc-400">${escapeHtml(r.desc)}</p>
+          ${hasUp ? `<p class="text-[11px] text-purple-300/90">${escapeHtml(r.upgrades)}</p>` : ''}
+        </div>
+      `;
+    }).join('');
+
+    const subTabs = [
+      { id: 'skills', label: 'Perícias & Atributos' },
+      { id: 'combat', label: 'Combate & Ataques' },
+      { id: 'powers', label: 'Habilidades & Rituais' },
+      { id: 'inventory', label: 'Inventário & Carga' },
+      { id: 'notes', label: 'Diário & Notas' }
+    ];
+
+    let rightPanelHtml = '';
+    if (state.sheetSubTab === 'skills') {
+      rightPanelHtml = `
+        <div class="dossier-panel rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-bold text-zinc-300 uppercase tracking-wider">Atributos Base</h2>
+            <span class="text-[11px] px-2 py-0.5 rounded-full ${st.attrSum === st.expectedAttrPoints ? 'bg-emerald-950/60 text-emerald-300 border border-emerald-700/50' : 'bg-amber-950/60 text-amber-300 border border-amber-700/50'}">Soma: ${st.attrSum} / ${st.expectedAttrPoints}</span>
+          </div>
+          <div class="grid grid-cols-5 gap-2">${attrCards}</div>
+        </div>
+        <div class="dossier-panel rounded-2xl p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <h2 class="text-xs font-bold text-zinc-300 uppercase tracking-wider">Perícias (clique para rolar)</h2>
+            <span class="text-[11px] text-zinc-400">${clsObj.skillsRule}</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-0.5">${skillsHtml}</div>
+        </div>
+      `;
+    } else if (state.sheetSubTab === 'combat') {
+      const weapons = (char.inventory || []).filter(i => i.isWeapon);
+      rightPanelHtml = `
+        <div class="dossier-panel rounded-2xl p-4 space-y-3">
+          <h2 class="text-xs font-bold text-zinc-300 uppercase tracking-wider">Ataques & Armas Equipadas</h2>
+          ${weapons.length === 0 ? '<p class="text-xs text-zinc-500">Adicione armas na aba Inventário para vê-las aqui.</p>' : weapons.map(w => `
+            <div class="p-3 rounded-xl dossier-inset flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="font-bold text-sm text-zinc-100">${escapeHtml(w.name)}</div>
+                <div class="text-xs text-zinc-400">Dano: <b class="text-red-300">${escapeHtml(w.dmg)}</b> • Crítico: ${escapeHtml(w.crit)}</div>
+              </div>
+              <div class="flex gap-2">
+                <button data-roll-skill="${w.skill || 'Pontaria'}" class="px-2.5 py-1.5 rounded-lg bg-indigo-600/30 hover:bg-indigo-600/50 border border-indigo-500/40 text-indigo-200 text-xs font-semibold">Ataque</button>
+                <button data-roll-dmg="${w.id}" class="px-2.5 py-1.5 rounded-lg bg-red-600/30 hover:bg-red-600/50 border border-red-500/40 text-red-200 text-xs font-semibold">Dano</button>
+                <button data-roll-crit="${w.id}" class="px-2.5 py-1.5 rounded-lg bg-amber-600/30 hover:bg-amber-600/50 border border-amber-500/40 text-amber-200 text-xs font-semibold">Crítico</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="dossier-panel rounded-2xl p-4 space-y-2.5">
+          <h2 class="text-xs font-bold text-zinc-300 uppercase tracking-wider">Condições Ativas</h2>
+          <div class="flex flex-wrap gap-1.5">
+            ${['Abalado', 'Machucado', 'Morrendo', 'Perturbado', 'Enlouquecendo', 'Desprevenido', 'Vulnerável', 'Sangrando'].map(cond => {
+              const active = (char.conditions || []).includes(cond);
+              return `<button data-toggle-cond="${cond}" class="px-2.5 py-1 rounded-full text-xs border transition ${active ? 'bg-red-600/30 border-red-500 text-red-200 font-semibold' : 'bg-[#0b0d13] border-[#222836] text-zinc-400 hover:text-zinc-200'}">${cond}</button>`;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    } else if (state.sheetSubTab === 'powers') {
+      rightPanelHtml = `
+        <div class="dossier-panel rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-bold text-zinc-300 uppercase tracking-wider">Rituais Conhecidos (DT ${st.dtRituais})</h2>
+            <button id="btn-add-ritual-modal" class="px-2.5 py-1 rounded-lg bg-[#1c2130] hover:bg-[#252c3f] text-xs font-medium flex items-center gap-1"><i data-lucide="plus" class="w-3.5 h-3.5"></i>Aprender</button>
+          </div>
+          <div class="space-y-2">${ritualsHtml || '<p class="text-xs text-zinc-500">Nenhum ritual aprendido.</p>'}</div>
+        </div>
+        <div class="dossier-panel rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-bold text-zinc-300 uppercase tracking-wider">Poderes & Habilidades</h2>
+            <button id="btn-add-power-modal" class="px-2.5 py-1 rounded-lg bg-[#1c2130] hover:bg-[#252c3f] text-xs font-medium flex items-center gap-1"><i data-lucide="plus" class="w-3.5 h-3.5"></i>Adicionar</button>
+          </div>
+          <div class="space-y-1.5">
+            ${(char.powers || []).map((p, idx) => `
+              <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg dossier-inset text-xs">
+                <span>${escapeHtml(p)}</span>
+                <button data-del-power="${idx}" class="text-zinc-500 hover:text-red-400"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    } else if (state.sheetSubTab === 'inventory') {
+      rightPanelHtml = `
+        <div class="dossier-panel rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-xs font-bold text-zinc-300 uppercase tracking-wider">Inventário & Carga</h2>
+              <div class="text-[11px] ${st.overloaded ? 'text-red-400 font-semibold' : 'text-zinc-400'}">
+                Espaços: ${st.totalSpaces} / ${st.carryMax} ${st.overloaded ? '(SOBRECARREGADO)' : ''} • Limite Cat (${patentObj.name}): I:${patentObj.limits[1]} II:${patentObj.limits[2]} III:${patentObj.limits[3]} IV:${patentObj.limits[4]}
+              </div>
+            </div>
+            <button id="btn-add-item-modal" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white flex items-center gap-1"><i data-lucide="plus" class="w-3.5 h-3.5"></i>Item</button>
+          </div>
+          <div class="space-y-2">${inventoryHtml || '<p class="text-xs text-zinc-500">Nenhum item no inventário.</p>'}</div>
+        </div>
+      `;
+    } else if (state.sheetSubTab === 'notes') {
+      rightPanelHtml = `
+        <div class="dossier-panel rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-bold text-zinc-300 uppercase tracking-wider">Diário, História & Anotações</h2>
+            <span class="text-[11px] text-zinc-500">Salvo automaticamente</span>
+          </div>
+          <textarea id="char-notes-input" rows="14" placeholder="Anote aqui a história do agente, traumas, contatos, pistas descobertas na missão e objetivos pessoais..." class="w-full rounded-xl bg-[#0b0d13] border border-[#222836] p-3 text-sm text-zinc-200 leading-relaxed focus:outline-none focus:border-indigo-500">${escapeHtml(char.notes || '')}</textarea>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="space-y-4">
+        <!-- Agent Toolbar -->
+        <div class="dossier-panel rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2 flex-wrap">
+            <select id="char-selector" class="bg-[#0b0d13] border border-[#222836] rounded-xl px-3 py-1.5 text-xs sm:text-sm font-semibold text-zinc-100 focus:outline-none focus:border-indigo-500">
+              ${state.characters.map(c => `<option value="${c.id}" ${c.id === char.id ? 'selected' : ''}>${escapeHtml(c.name)} (${c.classe} • NEX ${c.nex}%)</option>`).join('')}
+            </select>
+            <button id="btn-new-char" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white flex items-center gap-1.5"><i data-lucide="plus" class="w-3.5 h-3.5"></i>Novo</button>
+            <button id="btn-dup-char" class="px-3 py-1.5 rounded-xl bg-[#1c2130] hover:bg-[#252c3f] text-xs font-medium text-zinc-200 flex items-center gap-1.5"><i data-lucide="copy" class="w-3.5 h-3.5"></i>Duplicar</button>
+            ${state.characters.length > 1 ? `<button id="btn-del-char" class="px-3 py-1.5 rounded-xl bg-[#0b0d13] hover:bg-red-950/60 border border-[#222836] text-xs font-medium text-red-400 flex items-center gap-1.5"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i>Excluir</button>` : ''}
+          </div>
+          <button id="btn-send-to-combat" class="px-3 py-1.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/40 text-emerald-300 text-xs font-semibold flex items-center gap-1.5">
+            <i data-lucide="swords" class="w-3.5 h-3.5"></i>Enviar p/ Combate
+          </button>
+        </div>
+
+        <!-- C.R.I.S.-Inspired Dossier Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <!-- Left Dossier Sidebar -->
+          <div class="lg:col-span-4 space-y-4">
+            <div class="dossier-panel rounded-2xl p-4 space-y-4">
+              <div class="flex items-center gap-3.5">
+                <div class="relative group shrink-0">
+                  <label class="cursor-pointer block w-16 h-16 rounded-2xl overflow-hidden bg-gradient-to-br from-indigo-600/30 to-red-600/30 border border-indigo-500/40 flex items-center justify-center text-lg font-extrabold text-white" title="Clique para alterar retrato">
+                    ${char.portrait ? `<img src="${char.portrait}" alt="${escapeHtml(char.name)}" class="w-full h-full object-cover" />` : initials}
+                    <input id="char-portrait-upload" type="file" accept="image/*" class="hidden" />
+                  </label>
+                  ${char.portrait ? `<button id="char-portrait-clear" title="Remover foto" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-zinc-900 border border-zinc-600 text-zinc-300 hover:text-red-400 flex items-center justify-center text-[10px] font-bold">×</button>` : ''}
+                </div>
+                <div class="min-w-0 flex-1">
+                  <input data-char-field="name" value="${escapeHtml(char.name)}" class="w-full bg-transparent text-base font-extrabold text-white focus:outline-none border-b border-transparent focus:border-indigo-500" />
+                  <div class="text-xs text-zinc-400 mt-0.5">${char.classe} • ${char.origin} • NEX ${char.nex}%</div>
+                </div>
+              </div>
+
+              <!-- Progress Bars (PV / PE / SAN) -->
+              <div class="space-y-2.5">
+                <div>
+                  <div class="flex items-center justify-between text-xs mb-1">
+                    <span class="font-bold text-red-400">VIDA (PV)</span>
+                    <div class="flex items-center gap-1">
+                      <button data-vdelta="pvCur:-5" class="px-1.5 rounded bg-[#1c2130] text-[10px]">-5</button>
+                      <button data-vdelta="pvCur:-1" class="px-1.5 rounded bg-[#1c2130] text-[10px]">-1</button>
+                      <span class="font-bold text-white mx-1">${pvCur} / ${st.pvMax}</span>
+                      <button data-vdelta="pvCur:+1" class="px-1.5 rounded bg-[#1c2130] text-[10px]">+1</button>
+                      <button data-vdelta="pvCur:+5" class="px-1.5 rounded bg-[#1c2130] text-[10px]">+5</button>
+                    </div>
+                  </div>
+                  <div class="h-2.5 w-full rounded-full bg-[#0b0d13] overflow-hidden border border-[#222836]">
+                    <div class="h-full bg-gradient-to-r from-red-700 to-red-500 transition-all" style="width:${pvPct}%"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex items-center justify-between text-xs mb-1">
+                    <span class="font-bold text-amber-400">ESFORÇO (PE)</span>
+                    <div class="flex items-center gap-1">
+                      <button data-vdelta="peCur:-2" class="px-1.5 rounded bg-[#1c2130] text-[10px]">-2</button>
+                      <button data-vdelta="peCur:-1" class="px-1.5 rounded bg-[#1c2130] text-[10px]">-1</button>
+                      <span class="font-bold text-white mx-1">${peCur} / ${st.peMax}</span>
+                      <button data-vdelta="peCur:+1" class="px-1.5 rounded bg-[#1c2130] text-[10px]">+1</button>
+                    </div>
+                  </div>
+                  <div class="h-2.5 w-full rounded-full bg-[#0b0d13] overflow-hidden border border-[#222836]">
+                    <div class="h-full bg-gradient-to-r from-amber-600 to-amber-400 transition-all" style="width:${pePct}%"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex items-center justify-between text-xs mb-1">
+                    <span class="font-bold text-purple-400">SANIDADE (SAN)</span>
+                    <div class="flex items-center gap-1">
+                      <button data-vdelta="sanCur:-5" class="px-1.5 rounded bg-[#1c2130] text-[10px]">-5</button>
+                      <button data-vdelta="sanCur:-1" class="px-1.5 rounded bg-[#1c2130] text-[10px]">-1</button>
+                      <span class="font-bold text-white mx-1">${sanCur} / ${st.sanMax}</span>
+                      <button data-vdelta="sanCur:+1" class="px-1.5 rounded bg-[#1c2130] text-[10px]">+1</button>
+                    </div>
+                  </div>
+                  <div class="h-2.5 w-full rounded-full bg-[#0b0d13] overflow-hidden border border-[#222836]">
+                    <div class="h-full bg-gradient-to-r from-purple-700 to-indigo-500 transition-all" style="width:${sanPct}%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Key Metrics -->
+              <div class="grid grid-cols-4 gap-2 text-center">
+                <div class="p-2 rounded-xl dossier-inset"><div class="text-[9px] text-zinc-400">DEFESA</div><div class="text-base font-extrabold">${st.defTotal}</div></div>
+                <div class="p-2 rounded-xl dossier-inset"><div class="text-[9px] text-zinc-400">LIM. PE</div><div class="text-base font-extrabold text-amber-300">${st.peLimit}</div></div>
+                <div class="p-2 rounded-xl dossier-inset"><div class="text-[9px] text-zinc-400">DT RIT.</div><div class="text-base font-extrabold text-purple-300">${st.dtRituais}</div></div>
+                <div class="p-2 rounded-xl dossier-inset"><div class="text-[9px] text-zinc-400">DESL.</div><div class="text-base font-extrabold">${st.overloaded ? Math.max(3, char.speed - 3) : char.speed}m</div></div>
+              </div>
+            </div>
+
+            <!-- Configuration Card -->
+            <div class="dossier-panel rounded-2xl p-4 space-y-2.5">
+              <h3 class="text-xs font-bold text-zinc-400 uppercase tracking-wider">Configuração da Ficha</h3>
+              <div class="grid grid-cols-2 gap-2.5 text-xs">
+                <div><label class="text-[10px] text-zinc-400">Jogador</label><input data-char-field="player" value="${escapeHtml(char.player)}" class="w-full mt-0.5 bg-[#0b0d13] border border-[#222836] rounded-lg px-2 py-1" /></div>
+                <div><label class="text-[10px] text-zinc-400">Origem</label><select data-char-field="origin" class="w-full mt-0.5 bg-[#0b0d13] border border-[#222836] rounded-lg px-2 py-1">${ORIGINS.map(o => `<option value="${o.name}" ${char.origin === o.name ? 'selected' : ''}>${o.name}</option>`).join('')}</select></div>
+                <div><label class="text-[10px] text-zinc-400">Classe</label><select data-char-field="classe" class="w-full mt-0.5 bg-[#0b0d13] border border-[#222836] rounded-lg px-2 py-1">${Object.keys(CLASSES).map(c => `<option value="${c}" ${char.classe === c ? 'selected' : ''}>${CLASSES[c].name}</option>`).join('')}</select></div>
+                <div><label class="text-[10px] text-zinc-400">NEX (%)</label><select data-char-field="nex" class="w-full mt-0.5 bg-[#0b0d13] border border-[#222836] rounded-lg px-2 py-1">${NEX_OPTIONS.map(n => `<option value="${n}" ${Number(char.nex) === n ? 'selected' : ''}>${n}%</option>`).join('')}</select></div>
+                <div><label class="text-[10px] text-zinc-400">Trilha</label><select data-char-field="trail" class="w-full mt-0.5 bg-[#0b0d13] border border-[#222836] rounded-lg px-2 py-1" ${trailNames.length === 0 ? 'disabled' : ''}><option value="">Sem trilha</option>${trailNames.map(t => `<option value="${t}" ${char.trail === t ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
+                <div><label class="text-[10px] text-zinc-400">Patente</label><select data-char-field="patent" class="w-full mt-0.5 bg-[#0b0d13] border border-[#222836] rounded-lg px-2 py-1">${PATENTS.map(p => `<option value="${p.name}" ${char.patent === p.name ? 'selected' : ''}>${p.name}</option>`).join('')}</select></div>
+              </div>
+              ${originObj ? `<div class="p-2.5 rounded-xl dossier-inset text-[11px]"><b class="text-amber-300">${originObj.power}:</b> <span class="text-zinc-400">${originObj.desc}</span></div>` : ''}
+            </div>
+          </div>
+
+          <!-- Right Segmented Tabs -->
+          <div class="lg:col-span-8 space-y-3">
+            <div class="flex flex-wrap gap-1.5 border-b border-[#222836] pb-2">
+              ${subTabs.map(t => `<button data-sheet-sub="${t.id}" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${state.sheetSubTab === t.id ? 'bg-indigo-600 text-white' : 'bg-[#13161f] text-zinc-400 hover:text-zinc-100 border border-[#222836]'}">${t.label}</button>`).join('')}
+            </div>
+            ${rightPanelHtml}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // ---- TAB 2: MESA VIRTUAL (VTT) ----
+  function renderVttTab() {
+    const vtt = state.vtt;
+    const isGm = state.session.role !== 'agent';
+    const tools = [
+      { id: 'move', label: 'Mover', icon: 'move' },
+      { id: 'pan', label: 'Câmera', icon: 'hand' },
+      { id: 'measure', label: 'Régua (m)', icon: 'ruler' },
+      { id: 'ping', label: 'Ping', icon: 'crosshair' },
+      ...(isGm ? [{ id: 'fog', label: 'Névoa', icon: 'cloud-fog' }] : [])
+    ];
+
+    return `
+      <div class="space-y-4">
+        <div class="dossier-panel rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex flex-wrap items-center gap-1.5">
+            ${tools.map(t => `<button data-vtt-tool="${t.id}" class="px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition ${vtt.tool === t.id ? 'bg-indigo-600 text-white' : 'bg-[#0b0d13] border border-[#222836] text-zinc-300 hover:bg-[#1c2130]'}"><i data-lucide="${t.icon}" class="w-3.5 h-3.5"></i>${t.label}</button>`).join('')}
+            <select id="vtt-preset" class="bg-[#0b0d13] border border-[#222836] rounded-lg px-2.5 py-1.5 text-xs text-zinc-200">
+              <option value="porao" ${vtt.preset==='porao'?'selected':''}>Cenário: Porão Ocultista</option>
+              <option value="hospital" ${vtt.preset==='hospital'?'selected':''}>Cenário: Corredor de Hospital</option>
+              <option value="floresta" ${vtt.preset==='floresta'?'selected':''}>Cenário: Clareira na Mata</option>
+            </select>
+            <label class="px-2.5 py-1.5 rounded-lg bg-[#1c2130] hover:bg-[#252c3f] text-xs font-medium cursor-pointer flex items-center gap-1.5">
+              <i data-lucide="image" class="w-3.5 h-3.5"></i>Subir Mapa
+              <input id="vtt-upload-bg" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <div class="flex items-center gap-0.5 bg-[#0b0d13] border border-[#222836] rounded-lg px-1 py-0.5 text-xs">
+              <button id="vtt-zoom-out" class="px-1.5 py-0.5 hover:text-white" title="Diminuir zoom">-</button>
+              <span class="px-1 text-[11px] text-zinc-300 font-mono">${Math.round((vtt.zoom || 1) * 100)}%</span>
+              <button id="vtt-zoom-in" class="px-1.5 py-0.5 hover:text-white" title="Aumentar zoom">+</button>
+              <button id="vtt-zoom-reset" class="px-1.5 py-0.5 text-zinc-400 hover:text-white text-[10px]" title="Centralizar">Reset</button>
+            </div>
+            ${isGm ? `<button id="vtt-sync-combat" class="px-2.5 py-1.5 rounded-lg bg-amber-600/20 hover:bg-amber-600/35 border border-amber-500/40 text-amber-200 text-xs font-semibold" title="Trazer combatentes e sincronizar PV">Sincronizar</button>
+            <button id="vtt-add-token-modal" class="px-2.5 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/40 text-emerald-300 text-xs font-semibold">+ Token</button>` : `<button id="vtt-pull-cloud" class="px-2.5 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/40 text-emerald-300 text-xs font-semibold">Atualizar</button>`}
+            <button id="vtt-room-modal" class="px-2.5 py-1.5 rounded-lg bg-indigo-600/25 hover:bg-indigo-600/40 border border-indigo-500/40 text-indigo-200 text-xs font-semibold flex items-center gap-1.5">
+              <i data-lucide="radio" class="w-3.5 h-3.5"></i>${escapeHtml(vtt.roomCode)}
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-9 dossier-panel rounded-2xl p-2 overflow-hidden">
+            <div class="relative w-full h-[460px] sm:h-[540px] rounded-xl overflow-hidden bg-[#080a0f]">
+              <canvas id="vtt-canvas" class="w-full h-full block cursor-crosshair touch-none"></canvas>
+            </div>
+          </div>
+
+          <div class="lg:col-span-3 dossier-panel rounded-2xl p-3.5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold text-zinc-300 uppercase tracking-wider">Tokens no Mapa</h3>
+              <button id="vtt-clear-fog" class="text-[11px] text-zinc-400 hover:text-zinc-200">Limpar Névoa</button>
+            </div>
+            <div class="space-y-2 max-h-[460px] overflow-y-auto">
+              ${vtt.tokens.filter(t => isGm || !t.hidden).map(t => `
+                <div class="p-2.5 rounded-xl dossier-inset space-y-2 text-xs ${t.hidden ? 'opacity-65 border-dashed border-amber-600/50' : ''}">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                      <span class="w-3 h-3 rounded-full shrink-0" style="background:${t.color}"></span>
+                      <div class="truncate">
+                        <div class="font-semibold text-zinc-100 truncate">${escapeHtml(t.name)} ${t.hidden ? '<span class="text-[9px] text-amber-300">(Oculto)</span>' : ''}</div>
+                        <div class="text-[10px] text-zinc-400">(${t.gx},${t.gy}) • PV ${t.pv}/${t.pvMax}</div>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                      <button data-vtt-hide-tok="${t.id}" title="${t.hidden ? 'Mostrar token' : 'Ocultar dos jogadores'}" class="p-1 rounded hover:bg-[#1c2130] ${t.hidden ? 'text-amber-300' : 'text-zinc-400'}"><i data-lucide="${t.hidden ? 'eye-off' : 'eye'}" class="w-3.5 h-3.5"></i></button>
+                      <button data-vtt-del-tok="${t.id}" class="p-1 rounded hover:bg-[#1c2130] text-zinc-500 hover:text-red-400"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between gap-1.5">
+                    <select data-vtt-size-tok="${t.id}" class="bg-[#0b0d13] border border-[#222836] rounded px-1.5 py-0.5 text-[10px] text-zinc-300">
+                      <option value="1" ${(t.size||1)===1?'selected':''}>1×1 (Médio)</option>
+                      <option value="2" ${(t.size||1)===2?'selected':''}>2×2 (Grande)</option>
+                      <option value="3" ${(t.size||1)===3?'selected':''}>3×3 (Enorme)</option>
+                      <option value="4" ${(t.size||1)===4?'selected':''}>4×4 (Colossal)</option>
+                    </select>
+                    <div class="flex items-center gap-1">
+                      <button data-vtt-pv="${t.id}:-5" class="px-1.5 py-0.5 rounded bg-[#1c2130] text-[10px]">-5</button>
+                      <button data-vtt-pv="${t.id}:+5" class="px-1.5 py-0.5 rounded bg-[#1c2130] text-[10px]">+5</button>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function initVttCanvas() {
+    const canvas = document.getElementById('vtt-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const vtt = state.vtt;
+    vtt.zoom = vtt.zoom || 1;
+    vtt.panX = vtt.panX || 0;
+    vtt.panY = vtt.panY || 0;
+
+    let bgImgEl = null;
+    if (vtt.bgImage) {
+      bgImgEl = new Image();
+      bgImgEl.onload = draw;
+      bgImgEl.src = vtt.bgImage;
+    }
+
+    const portraitCache = {};
+    vtt.tokens.forEach(t => {
+      if (t.charId) {
+        const ch = state.characters.find(c => c.id === t.charId);
+        if (ch && ch.portrait && !portraitCache[t.id]) {
+          const img = new Image();
+          img.onload = draw;
+          img.src = ch.portrait;
+          portraitCache[t.id] = img;
+        }
+      }
+    });
+
+    function resize() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = Math.max(300, Math.floor(rect.width));
+      canvas.height = Math.max(300, Math.floor(rect.height));
+      draw();
+    }
+
+    let draggingToken = null;
+    let panning = false;
+    let panStart = null;
+    let measureStart = null;
+    let measureEnd = null;
+
+    function screenToWorld(sx, sy) {
+      return { x: (sx - vtt.panX) / vtt.zoom, y: (sy - vtt.panY) / vtt.zoom };
+    }
+
+    function draw() {
+      const w = canvas.width, h = canvas.height, gs = vtt.gridSize;
+      ctx.save();
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = '#080a0f';
+      ctx.fillRect(0, 0, w, h);
+      ctx.translate(vtt.panX, vtt.panY);
+      ctx.scale(vtt.zoom, vtt.zoom);
+
+      if (bgImgEl && bgImgEl.complete) {
+        ctx.drawImage(bgImgEl, 0, 0, Math.max(800, w), Math.max(540, h));
+      } else {
+        const mapW = Math.max(880, w), mapH = Math.max(572, h);
+        ctx.fillStyle = vtt.preset === 'floresta' ? '#0c1610' : (vtt.preset === 'hospital' ? '#12161d' : '#110d10');
+        ctx.fillRect(0, 0, mapW, mapH);
+        ctx.strokeStyle = vtt.preset === 'floresta' ? 'rgba(34,197,94,0.22)' : (vtt.preset === 'hospital' ? 'rgba(56,189,248,0.22)' : 'rgba(239,68,68,0.24)');
+        ctx.lineWidth = 3;
+        if (vtt.preset === 'porao') {
+          ctx.strokeRect(gs * 2, gs * 2, gs * 12, gs * 8);
+          ctx.beginPath(); ctx.arc(gs * 8, gs * 6, gs * 2, 0, Math.PI * 2); ctx.stroke();
+        } else if (vtt.preset === 'hospital') {
+          ctx.strokeRect(gs * 1, gs * 3, gs * 15, gs * 4);
+          ctx.strokeRect(gs * 4, gs * 1, gs * 3, gs * 2);
+          ctx.strokeRect(gs * 9, gs * 7, gs * 3, gs * 2);
+        } else {
+          ctx.beginPath(); ctx.arc(gs * 8, gs * 6, gs * 4, 0, Math.PI * 2); ctx.stroke();
+        }
+      }
+
+      if (vtt.showGrid) {
+        ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+        ctx.lineWidth = 1;
+        const maxX = Math.max(1200, w * 2), maxY = Math.max(900, h * 2);
+        for (let x = 0; x <= maxX; x += gs) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, maxY); ctx.stroke(); }
+        for (let y = 0; y <= maxY; y += gs) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(maxX, y); ctx.stroke(); }
+      }
+
+      ctx.fillStyle = 'rgba(5, 7, 11, 0.86)';
+      (vtt.fogCells || []).forEach(c => ctx.fillRect(c.gx * gs, c.gy * gs, gs, gs));
+
+      const isGmView = state.session.role !== 'agent';
+      vtt.tokens.filter(t => isGmView || !t.hidden).forEach(t => {
+        const sz = Math.max(1, Number(t.size) || 1);
+        const cx = (t.gx + sz / 2) * gs;
+        const cy = (t.gy + sz / 2) * gs;
+        const r = (gs * sz) * 0.4;
+
+        ctx.save();
+        if (t.hidden) ctx.globalAlpha = 0.48;
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fillStyle = t.color;
+        ctx.fill();
+
+        const pImg = portraitCache[t.id];
+        if (pImg && pImg.complete) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(cx, cy, r - 2, 0, Math.PI * 2);
+          ctx.clip();
+          ctx.drawImage(pImg, cx - r, cy - r, r * 2, r * 2);
+          ctx.restore();
+        } else {
+          ctx.fillStyle = '#ffffff';
+          ctx.font = `bold ${Math.max(11, Math.round(gs * 0.25 * sz))}px Inter, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText((t.name || '?').slice(0, 3).toUpperCase(), cx, cy);
+        }
+
+        ctx.lineWidth = t.hidden ? 2 : 2.5;
+        if (t.hidden) ctx.setLineDash([4, 3]);
+        ctx.strokeStyle = t.hidden ? '#fbbf24' : '#ffffff';
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // HP Bar above token
+        const pvMax = Math.max(1, Number(t.pvMax) || 1);
+        const pvCur = Math.max(0, Number(t.pv) || 0);
+        const barW = Math.max(36, gs * sz * 0.85);
+        const barH = 5;
+        const bx = cx - barW / 2;
+        const by = cy - r - 9;
+        ctx.fillStyle = 'rgba(0,0,0,0.8)';
+        ctx.fillRect(bx - 1, by - 1, barW + 2, barH + 2);
+        const ratio = Math.min(1, pvCur / pvMax);
+        ctx.fillStyle = ratio > 0.5 ? '#22c55e' : (ratio > 0.25 ? '#eab308' : '#ef4444');
+        ctx.fillRect(bx, by, barW * ratio, barH);
+
+        // Name tag
+        const label = t.hidden ? `${t.name.slice(0, 7)}*` : t.name.slice(0, 9);
+        ctx.fillStyle = 'rgba(0,0,0,0.78)';
+        ctx.fillRect(cx - 28, cy + r + 2, 56, 13);
+        ctx.fillStyle = t.hidden ? '#fde68a' : '#e4e4e7';
+        ctx.font = '10px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, cx, cy + r + 8.5);
+        ctx.restore();
+      });
+
+      if (measureStart && measureEnd) {
+        ctx.strokeStyle = '#818cf8';
+        ctx.lineWidth = 2.5 / vtt.zoom;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath(); ctx.moveTo(measureStart.x, measureStart.y); ctx.lineTo(measureEnd.x, measureEnd.y); ctx.stroke();
+        ctx.setLineDash([]);
+        const distSq = Math.hypot((measureEnd.x - measureStart.x) / gs, (measureEnd.y - measureStart.y) / gs);
+        const meters = (distSq * 1.5).toFixed(1);
+        ctx.fillStyle = '#13161f';
+        ctx.fillRect(measureEnd.x + 8, measureEnd.y - 20, 56, 20);
+        ctx.fillStyle = '#a5b4fc';
+        ctx.font = 'bold 11px Inter, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(`${meters}m`, measureEnd.x + 14, measureEnd.y - 7);
+      }
+
+      (vtt.pings || []).forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 18, 0, Math.PI * 2);
+        ctx.strokeStyle = '#f43f5e';
+        ctx.lineWidth = 3 / vtt.zoom;
+        ctx.stroke();
+      });
+
+      ctx.restore();
+    }
+
+    function getScreenPos(evt) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+      const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    function findTokenAt(gx, gy) {
+      const isGmView = state.session.role !== 'agent';
+      return vtt.tokens.find(t => {
+        if (!isGmView && (t.hidden || (state.session.linkedCharId && t.charId !== state.session.linkedCharId))) return false;
+        const sz = Math.max(1, Number(t.size) || 1);
+        return gx >= t.gx && gx < t.gx + sz && gy >= t.gy && gy < t.gy + sz;
+      }) || null;
+    }
+
+    canvas.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.1 : -0.1;
+      vtt.zoom = Math.min(2.4, Math.max(0.5, Number((vtt.zoom + delta).toFixed(2))));
+      saveState();
+      draw();
+    }, { passive: false });
+
+    canvas.addEventListener('pointerdown', (e) => {
+      const sp = getScreenPos(e);
+      const wp = screenToWorld(sp.x, sp.y);
+      const gs = vtt.gridSize;
+      const gx = Math.floor(wp.x / gs), gy = Math.floor(wp.y / gs);
+
+      if (vtt.tool === 'pan') {
+        panning = true;
+        panStart = { x: sp.x - vtt.panX, y: sp.y - vtt.panY };
+      } else if (vtt.tool === 'move') {
+        draggingToken = findTokenAt(gx, gy);
+      } else if (vtt.tool === 'measure') {
+        measureStart = wp; measureEnd = wp; draw();
+      } else if (vtt.tool === 'ping') {
+        const ping = { x: wp.x, y: wp.y };
+        vtt.pings.push(ping); draw();
+        setTimeout(() => { vtt.pings = vtt.pings.filter(p => p !== ping); draw(); }, 1800);
+      } else if (vtt.tool === 'fog') {
+        const idx = vtt.fogCells.findIndex(c => c.gx === gx && c.gy === gy);
+        if (idx >= 0) vtt.fogCells.splice(idx, 1);
+        else vtt.fogCells.push({ gx, gy });
+        saveState(); draw();
+      }
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      const sp = getScreenPos(e);
+      const wp = screenToWorld(sp.x, sp.y);
+      const gs = vtt.gridSize;
+      if (panning && panStart) {
+        vtt.panX = sp.x - panStart.x;
+        vtt.panY = sp.y - panStart.y;
+        draw();
+      } else if (draggingToken && vtt.tool === 'move') {
+        draggingToken.gx = Math.max(0, Math.floor(wp.x / gs));
+        draggingToken.gy = Math.max(0, Math.floor(wp.y / gs));
+        draw();
+      } else if (measureStart && vtt.tool === 'measure') {
+        measureEnd = wp; draw();
+      }
+    });
+
+    const stopDrag = () => {
+      if (panning) { panning = false; panStart = null; saveState(); }
+      if (draggingToken) { draggingToken = null; saveState(); render(); }
+      if (measureStart) { measureStart = null; measureEnd = null; draw(); }
+    };
+    window.addEventListener('pointerup', stopDrag);
+    window.addEventListener('resize', resize);
+    resize();
+  }
+
+  // ---- TAB 3: COMPENDIUM ----
+  function renderCompendiumTab() {
+    const subTabs = [
+      { id: 'origins', label: 'Origens (26)' },
+      { id: 'classes', label: 'Classes & Trilhas' },
+      { id: 'gear', label: 'Equipamentos' },
+      { id: 'rituals', label: 'Rituais & Poderes' },
+      { id: 'bestiary', label: 'Bestiário' },
+      { id: 'rules', label: 'Regras & NEX' },
+      { id: 'conditions', label: 'Condições' }
+    ];
+    const q = (state.compendiumSearch || '').toLowerCase();
+    const f = state.compendiumFilter || 'all';
+
+    let bodyHtml = '';
+    if (state.compendiumSubTab === 'origins') {
+      const list = ORIGINS.filter(o => o.name.toLowerCase().includes(q) || o.power.toLowerCase().includes(q) || o.desc.toLowerCase().includes(q));
+      bodyHtml = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+        ${list.map(o => `
+          <div class="dossier-panel rounded-xl p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between"><h3 class="font-bold text-sm text-zinc-100">${o.name}</h3><span class="text-[10px] px-2 py-0.5 rounded bg-[#1c2130] text-zinc-300">${o.skills.length ? o.skills.join(', ') : '2 à escolha'}</span></div>
+            <div class="text-xs font-semibold text-amber-300">${o.power}</div>
+            <p class="text-xs text-zinc-400 leading-relaxed">${o.desc}</p>
+          </div>
+        `).join('')}
+      </div>`;
+    } else if (state.compendiumSubTab === 'classes') {
+      bodyHtml = `<div class="space-y-4">
+        ${Object.values(CLASSES).map(c => `
+          <div class="dossier-panel rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-extrabold text-zinc-100">${c.name}</h3>
+              <div class="text-xs text-zinc-300">PV: <b>${c.pvInit}+VIG</b> (+${c.pvPerStep}+VIG) • PE: <b>${c.peInit}+PRE</b> (+${c.pePerStep}+PRE) • SAN: <b>${c.sanInit}</b> (+${c.sanPerStep})</div>
+            </div>
+            <p class="text-xs text-zinc-400"><b>Proficiências:</b> ${c.proficiencies} | <b>Perícias:</b> ${c.skillsRule}</p>
+            <div class="p-2.5 rounded-xl dossier-inset text-xs text-zinc-200">${c.baseFeature}</div>
+            ${Object.keys(c.trails).length ? `
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 pt-1">
+                ${Object.entries(c.trails).map(([tName, tObj]) => `
+                  <div class="p-3 rounded-xl dossier-inset space-y-1.5">
+                    <div class="font-bold text-sm text-indigo-300">${tName}</div>
+                    <p class="text-[11px] text-zinc-400">${tObj.desc}</p>
+                    <ul class="text-[11px] text-zinc-300 space-y-1 pt-1">${Object.entries(tObj.milestones).map(([nex, desc]) => `<li><b class="text-amber-300">${nex}%:</b> ${desc}</li>`).join('')}</ul>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `).join('')}
+      </div>`;
+    } else if (state.compendiumSubTab === 'gear') {
+      const weapons = EQUIPMENT.weapons.filter(w => w.name.toLowerCase().includes(q) || w.prof.toLowerCase().includes(q));
+      bodyHtml = `<div class="space-y-4">
+        <div class="dossier-panel rounded-2xl p-4 overflow-x-auto">
+          <h3 class="font-bold text-sm mb-2">Armas (Armas Ágeis usam Agilidade automaticamente)</h3>
+          <table class="w-full text-xs text-left">
+            <thead class="text-zinc-400 border-b border-[#222836]"><tr><th class="py-2">Arma</th><th>Prof.</th><th>Tipo</th><th>Dano</th><th>Crítico</th><th>Alcance</th><th>Cat.</th><th>Esp.</th></tr></thead>
+            <tbody class="divide-y divide-[#1c2130]">
+              ${weapons.map(w => `<tr><td class="py-1.5 font-semibold text-zinc-100">${w.name} ${w.agile ? '<span class="text-[10px] text-emerald-400">(Ágil)</span>' : ''}</td><td class="text-zinc-400">${w.prof}</td><td>${w.type}</td><td class="font-semibold text-red-300">${w.dmg}</td><td>${w.crit}</td><td>${w.range}</td><td>${w.cat}</td><td>${w.spaces}</td></tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="dossier-panel rounded-2xl p-4 space-y-2"><h3 class="font-bold text-sm">Modificações (+I Cat)</h3>${EQUIPMENT.mods.map(m => `<div class="text-xs"><b>${m.name}:</b> <span class="text-zinc-400">${m.desc}</span></div>`).join('')}</div>
+          <div class="dossier-panel rounded-2xl p-4 space-y-2"><h3 class="font-bold text-sm">Maldições (+II 1ª / +I seg.)</h3>${EQUIPMENT.curses.map(c => `<div class="text-xs"><b class="text-purple-300">${c.name}:</b> <span class="text-zinc-400">${c.desc}</span></div>`).join('')}</div>
+        </div>
+      </div>`;
+    } else if (state.compendiumSubTab === 'rituals') {
+      const rits = RITUALS.filter(r => (f === 'all' || r.element.includes(f)) && (r.name.toLowerCase().includes(q) || r.desc.toLowerCase().includes(q)));
+      bodyHtml = `<div class="space-y-4">
+        <div class="flex flex-wrap gap-1.5">${['all', ...ELEMENTS].map(el => `<button data-comp-filter="${el}" class="px-3 py-1 rounded-full text-xs font-medium border ${f === el ? 'bg-indigo-600 border-indigo-500 text-white' : 'bg-[#13161f] border-[#222836] text-zinc-300'}">${el === 'all' ? 'Todos' : el}</button>`).join('')}</div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">${rits.map(r => `<div class="dossier-panel rounded-xl p-3.5 space-y-1.5"><div class="flex items-center justify-between gap-2"><h3 class="font-bold text-sm">${r.name}</h3><div class="flex items-center gap-1.5">${elementBadge(r.element)}<span class="text-[11px] text-zinc-400">${r.circle}º</span></div></div><div class="text-[11px] text-zinc-400">${r.exec} • ${r.range} • ${r.target} • ${r.dur}</div><p class="text-xs text-zinc-300">${r.desc}</p>${r.upgrades !== '-' ? `<p class="text-[11px] text-purple-300">${r.upgrades}</p>` : ''}</div>`).join('')}</div>
+      </div>`;
+    } else if (state.compendiumSubTab === 'bestiary') {
+      const list = BESTIARY.filter(b => (f === 'all' || b.element === f) && (b.name.toLowerCase().includes(q) || b.notes.toLowerCase().includes(q)));
+      bodyHtml = `<div class="space-y-4">
+        <div class="flex flex-wrap gap-1.5">${['all', ...ELEMENTS, 'Realidade'].map(el => `<button data-comp-filter="${el}" class="px-3 py-1 rounded-full text-xs font-medium border ${f === el ? 'bg-indigo-600 border-indigo-500 text-white' : 'bg-[#13161f] border-[#222836] text-zinc-300'}">${el === 'all' ? 'Todos' : el}</button>`).join('')}</div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+          ${list.map(b => `
+            <div class="dossier-panel rounded-xl p-3.5 flex flex-col justify-between gap-2.5">
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2"><h3 class="font-bold text-sm">${b.name}</h3>${elementBadge(b.element)}</div>
+                <div class="flex gap-3 text-xs text-zinc-300"><span>VD <b class="text-amber-300">${b.vd}</b></span><span>Def <b>${b.def}</b></span><span>PV <b class="text-red-300">${b.pv}</b></span></div>
+                <div class="text-xs text-zinc-200"><b>Ataque:</b> ${b.atk}</div>
+                <p class="text-[11px] text-zinc-400">${b.notes}</p>
+              </div>
+              <button data-add-bestiary="${escapeHtml(b.name)}" class="w-full py-1.5 rounded-lg bg-[#1c2130] hover:bg-indigo-600/40 border border-[#2a3142] text-xs font-medium">+ Enviar p/ Combate</button>
+            </div>
+          `).join('')}
+        </div>
+      </div>`;
+    } else if (state.compendiumSubTab === 'rules') {
+      bodyHtml = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <div class="dossier-panel rounded-2xl p-4 space-y-2"><h3 class="font-bold text-sm text-indigo-300">Testes, DTs & Opressão</h3><p class="text-zinc-300"><b>Testes:</b> Nd20 (maior) + perícia. Se atr = 0, 2d20 (menor).</p><p class="text-zinc-300"><b>Opressão:</b> Morte &gt; Sangue &gt; Conhecimento &gt; Energia &gt; Morte.</p><p class="text-zinc-300"><b>Custo do Paranormal:</b> Ocultismo DT 15 + PE.</p></div>
+        <div class="dossier-panel rounded-2xl p-4 space-y-2"><h3 class="font-bold text-sm text-amber-300">Marcos de NEX</h3><ul class="space-y-1 text-zinc-300"><li><b>Limite PE:</b> NEX / 5 (99% = 20).</li><li><b>Trilha:</b> 10%, 40%, 65%, 99%.</li><li><b>Poder:</b> 15%, 30%, 45%, 60%, 75%, 90%.</li><li><b>Atributo:</b> 20%, 50%, 80%, 95%.</li></ul></div>
+      </div>`;
+    } else if (state.compendiumSubTab === 'conditions') {
+      const list = CONDITIONS.filter(c => c.name.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q));
+      bodyHtml = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">${list.map(c => `<div class="dossier-panel rounded-xl p-3 space-y-1"><div class="flex items-center justify-between"><span class="font-bold text-sm">${c.name}</span><span class="text-[10px] px-2 py-0.5 rounded bg-[#1c2130] text-zinc-400">${c.cat}</span></div><p class="text-xs text-zinc-400">${c.desc}</p></div>`).join('')}</div>`;
+    }
+
+    return `
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-1.5">${subTabs.map(t => `<button data-comp-sub="${t.id}" class="px-3 py-1.5 rounded-xl text-xs font-medium transition ${state.compendiumSubTab === t.id ? 'bg-indigo-600 text-white' : 'bg-[#13161f] border border-[#222836] text-zinc-300 hover:bg-[#1c2130]'}">${t.label}</button>`).join('')}</div>
+          <div class="relative w-full sm:w-64"><i data-lucide="search" class="w-4 h-4 text-zinc-500 absolute left-3 top-2"></i><input id="comp-search" value="${escapeHtml(state.compendiumSearch)}" placeholder="Buscar no livro v1.0..." class="w-full bg-[#13161f] border border-[#222836] rounded-xl pl-9 pr-3 py-1.5 text-xs focus:outline-none focus:border-indigo-500" /></div>
+        </div>
+        ${bodyHtml}
+      </div>
+    `;
+  }
+
+  // ---- TAB 4: GM PANEL ----
+  function renderGmTab() {
+    const gm = state.gm;
+    const membraneDesc = {
+      'Intacta': 'Nenhum ritual funciona. Sem criaturas.',
+      'Estável': 'Apenas rituais de 1º círculo sem aprimoramentos.',
+      'Danificada': 'Estado padrão. Criaturas até VD 300.',
+      'Arruinada': 'Rituais saem Verdadeiro grátis! Criaturas +10 atk, +2 dados dano, RD 10.',
+      'Rompida': 'Outro Lado fundido à Realidade.'
+    };
+    const totalVD = gm.combatants.filter(c => c.type === 'threat').reduce((a, b) => a + (Number(b.vd) || 0), 0);
+    const totalNEX = gm.combatants.filter(c => c.type === 'agent').reduce((a, b) => a + (Number(b.nex) || 0), 0);
+    const ratio = totalNEX > 0 ? (totalVD / totalNEX).toFixed(2) : '—';
+
+    return `
+      <div class="space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-6 dossier-panel rounded-2xl p-4 space-y-2">
+            <div class="flex items-center justify-between"><h2 class="text-xs font-bold text-zinc-300 uppercase tracking-wider">Estado da Membrana</h2><select id="gm-membrane" class="bg-[#0b0d13] border border-[#222836] rounded-lg px-2.5 py-1 text-xs font-semibold text-purple-300">${Object.keys(membraneDesc).map(m => `<option value="${m}" ${gm.membrane === m ? 'selected' : ''}>${m}</option>`).join('')}</select></div>
+            <p class="text-xs text-zinc-400">${membraneDesc[gm.membrane]}</p>
+          </div>
+          <div class="lg:col-span-6 dossier-panel rounded-2xl p-4 flex items-center justify-between gap-4">
+            <div><h2 class="text-xs font-bold text-zinc-300 uppercase tracking-wider">Equilíbrio do Encontro</h2><p class="text-xs text-zinc-400 mt-1">VD Total ≈ NEX do Grupo.</p></div>
+            <div class="text-right"><div class="text-xs text-zinc-400">VD: <b class="text-red-400">${totalVD}</b> | NEX: <b class="text-emerald-400">${totalNEX}%</b></div><div class="text-sm font-bold text-amber-300">Razão: ${ratio}</div></div>
+          </div>
+        </div>
+
+        <div class="dossier-panel rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3"><h2 class="text-xs font-bold text-zinc-300 uppercase tracking-wider">Rastreador de Combate</h2><span class="px-2.5 py-0.5 rounded-full bg-[#1c2130] text-xs font-semibold text-amber-300">Rodada ${gm.round}</span></div>
+            <div class="flex flex-wrap gap-1.5">
+              <button id="gm-roll-init" class="px-2.5 py-1.5 rounded-lg bg-[#1c2130] hover:bg-[#252c3f] text-xs font-medium">Sortear Iniciativas</button>
+              <button id="gm-next-turn" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white">Próximo Turno →</button>
+              <button id="gm-add-custom" class="px-2.5 py-1.5 rounded-lg bg-[#1c2130] hover:bg-[#252c3f] text-xs font-medium">+ Participante</button>
+            </div>
+          </div>
+          <div class="space-y-2">
+            ${gm.combatants.map((c, idx) => `
+              <div class="p-3 rounded-xl border transition flex flex-wrap items-center justify-between gap-3 ${idx === gm.turnIndex ? 'bg-indigo-950/30 border-indigo-500/60' : 'dossier-inset'}">
+                <div class="flex items-center gap-3">
+                  <input type="number" data-c-init="${c.id}" value="${c.init}" class="w-12 bg-[#0b0d13] border border-[#222836] rounded-lg px-1.5 py-1 text-center text-xs font-bold" />
+                  <div><div class="font-bold text-sm flex items-center gap-2"><span>${escapeHtml(c.name)}</span><span class="text-[10px] px-1.5 py-0.5 rounded ${c.type === 'agent' ? 'bg-emerald-950 text-emerald-300' : 'bg-red-950 text-red-300'}">${c.type === 'agent' ? `NEX ${c.nex}%` : `VD ${c.vd}`}</span></div><div class="text-[11px] text-zinc-400">Defesa: ${c.def}</div></div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <div class="flex items-center gap-1 bg-[#0b0d13] border border-[#222836] rounded-lg px-2 py-1 text-xs"><span class="text-red-400 font-semibold">PV</span><button data-c-pv="${c.id}:-5" class="px-1">-5</button><span class="font-bold w-12 text-center">${c.pv}/${c.pvMax}</span><button data-c-pv="${c.id}:+5" class="px-1">+5</button></div>
+                  ${c.type === 'agent' ? `<div class="flex items-center gap-1 bg-[#0b0d13] border border-[#222836] rounded-lg px-2 py-1 text-xs"><span class="text-purple-400 font-semibold">SAN</span><button data-c-san="${c.id}:-2" class="px-1">-2</button><span class="font-bold w-10 text-center">${c.san}/${c.sanMax}</span><button data-c-san="${c.id}:+2" class="px-1">+2</button></div>` : ''}
+                  <button data-c-del="${c.id}" class="p-1.5 text-zinc-500 hover:text-red-400"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="dossier-panel rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between"><h2 class="text-xs font-bold text-zinc-300 uppercase tracking-wider">Cena de Investigação</h2><div class="flex items-center gap-2 text-xs"><span>Urgência: <b class="text-amber-300">${gm.investigation.urgencyLeft}/${gm.investigation.urgencyMax}</b></span><button id="gm-urg-dec" class="px-2 py-0.5 rounded bg-[#1c2130]">-1</button><button id="gm-urg-reset" class="px-2 py-0.5 rounded bg-[#1c2130]">Reset</button></div></div>
+            <div class="flex gap-2"><input id="gm-clue-input" placeholder="Nova pista..." class="flex-1 bg-[#0b0d13] border border-[#222836] rounded-lg px-2.5 py-1.5 text-xs" /><button id="gm-clue-add" class="px-3 py-1.5 rounded-lg bg-[#1c2130] text-xs">Adicionar</button></div>
+            <div class="space-y-1.5 max-h-40 overflow-y-auto">${gm.investigation.clues.map(cl => `<div class="flex items-center justify-between p-2 rounded-lg dossier-inset text-xs"><button data-toggle-clue="${cl.id}" class="flex items-center gap-2 text-left ${cl.found ? 'line-through text-zinc-500' : 'text-zinc-200'}"><i data-lucide="${cl.found ? 'check-square' : 'square'}" class="w-4 h-4 text-emerald-400"></i><span>${escapeHtml(cl.title)}</span></button><button data-del-clue="${cl.id}" class="text-zinc-500 hover:text-red-400"><i data-lucide="x" class="w-3.5 h-3.5"></i></button></div>`).join('')}</div>
+          </div>
+
+          <div class="dossier-panel rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between"><h2 class="text-xs font-bold text-zinc-300 uppercase tracking-wider">Geradores (Cap. 6)</h2><div class="flex gap-2"><button id="gm-gen-mission" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 text-xs font-semibold text-white">Gerar Missão</button><button id="gm-gen-npc" class="px-2.5 py-1.5 rounded-lg bg-[#1c2130] text-xs">Gerar NPC</button></div></div>
+            ${gm.generatedMission ? `<div class="p-3 rounded-xl dossier-inset text-xs space-y-1"><div class="font-bold text-amber-300">Missão Gerada</div><div><b>Sujeito:</b> ${gm.generatedMission.sujeito} | <b>Ação:</b> ${gm.generatedMission.acao}</div><div><b>Local:</b> ${gm.generatedMission.local} | <b>Aliado:</b> ${gm.generatedMission.aliado}</div><div><b>Objeto:</b> ${gm.generatedMission.objeto} | <b>Evento:</b> ${gm.generatedMission.evento}</div></div>` : ''}
+            ${gm.generatedNpc ? `<div class="p-3 rounded-xl dossier-inset text-xs space-y-1"><div class="font-bold text-emerald-300">NPC: ${gm.generatedNpc.nome} (${gm.generatedNpc.faixa})</div><div><b>Aparência:</b> ${gm.generatedNpc.aparencia} | <b>Pers.:</b> ${gm.generatedNpc.personalidade}</div></div>` : ''}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // ---- TAB 5: DICE ROLLER ----
+  function renderRollerTab() {
+    const char = getActiveChar();
+    const ocultBonus = Number(char.trainedSkills['Ocultismo']) || 0;
+    const intlVal = Number(char.attrs.INT) || 0;
+    return `
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="dossier-panel rounded-2xl p-4 space-y-3">
+            <h2 class="text-xs font-bold text-zinc-300 uppercase tracking-wider">Rolador Nd20</h2>
+            <div class="grid grid-cols-3 gap-2">
+              <div><label class="text-[11px] text-zinc-400">Dados</label><input id="r-nd20-count" type="number" min="0" max="10" value="2" class="w-full mt-0.5 bg-[#0b0d13] border border-[#222836] rounded-lg px-2.5 py-1.5 text-sm" /></div>
+              <div><label class="text-[11px] text-zinc-400">Bônus</label><input id="r-nd20-mod" type="number" value="5" class="w-full mt-0.5 bg-[#0b0d13] border border-[#222836] rounded-lg px-2.5 py-1.5 text-sm" /></div>
+              <div class="flex items-end"><button id="r-nd20-btn" class="w-full py-2 rounded-lg bg-indigo-600 text-xs font-bold text-white">Rolar</button></div>
+            </div>
+          </div>
+          <div class="dossier-panel rounded-2xl p-4 space-y-3">
+            <h2 class="text-xs font-bold text-zinc-300 uppercase tracking-wider">Expressão Livre</h2>
+            <div class="flex gap-2"><input id="r-expr-input" value="2d8+4" class="flex-1 bg-[#0b0d13] border border-[#222836] rounded-lg px-3 py-1.5 text-sm font-mono" /><button id="r-expr-btn" class="px-4 py-1.5 rounded-lg bg-[#1c2130] text-xs font-semibold">Rolar</button></div>
+            <div class="flex flex-wrap gap-1.5">${['1d4','1d6','1d8','1d10','1d12','1d20','1d100','2d6','3d8'].map(d => `<button data-quick-expr="${d}" class="px-2.5 py-1 rounded bg-[#0b0d13] border border-[#222836] text-xs font-mono">${d}</button>`).join('')}</div>
+          </div>
+          <div class="dossier-panel rounded-2xl p-4 space-y-2">
+            <h2 class="text-xs font-bold text-purple-300 uppercase tracking-wider">Custo do Paranormal (${escapeHtml(char.name)})</h2>
+            <div class="flex flex-wrap gap-2">${[1,3,6,10].map((pe, i) => `<button data-paranormal-pe="${pe}" class="px-3 py-1.5 rounded-lg bg-purple-900/35 border border-purple-700/50 text-xs">${i+1}º Círc (DT ${15+pe})</button>`).join('')}</div>
+          </div>
+        </div>
+        <div class="lg:col-span-7 dossier-panel rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between"><h2 class="text-xs font-bold text-zinc-300 uppercase tracking-wider">Histórico</h2><button id="r-clear-log" class="text-xs text-zinc-500 hover:text-zinc-200">Limpar</button></div>
+          <div class="space-y-2 max-h-[500px] overflow-y-auto">${state.diceLog.length === 0 ? '<p class="text-xs text-zinc-500">Nenhuma rolagem ainda.</p>' : state.diceLog.map(l => `<div class="p-3 rounded-xl dossier-inset flex items-center justify-between"><div><div class="text-xs font-semibold">${escapeHtml(l.label)} <span class="text-zinc-500 font-normal">• ${l.mode} • ${l.time}</span></div><div class="text-[11px] text-zinc-400">Dados: [${l.rolls.join(', ')}] ${l.mod >= 0 ? '+' : ''}${l.mod}</div></div><div class="text-xl font-extrabold ${l.isNat20 ? 'text-amber-300' : (l.isNat1 ? 'text-red-400' : 'text-white')}">${l.total}</div></div>`).join('')}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  // =========================================================================
+  // 7. MAIN RENDER & EVENT BINDING
+  // =========================================================================
+  function render() {
+    const sess = state.session;
+    const isAgent = sess.role === 'agent';
+    const navEl = document.getElementById('main-nav');
+    const roleBadge = document.getElementById('role-badge');
+    const backBtn = document.getElementById('btn-back-lobby');
+    const root = document.getElementById('app-root');
+
+    if (!sess.entered) {
+      if (navEl) navEl.classList.add('hidden');
+      if (roleBadge) roleBadge.classList.add('hidden');
+      if (backBtn) backBtn.classList.add('hidden');
+      root.innerHTML = renderLobby();
+      if (window.lucide) lucide.createIcons();
+      attachLobbyEvents();
+      return;
+    }
+
+    if (navEl) navEl.classList.remove('hidden');
+    if (backBtn) backBtn.classList.remove('hidden');
+    if (roleBadge) {
+      roleBadge.className = `hidden sm:inline-flex items-center px-2 py-1 rounded-lg text-[10px] font-bold tracking-wider uppercase border ${isAgent ? 'bg-emerald-950/50 text-emerald-300 border-emerald-700/50' : 'bg-indigo-950/50 text-indigo-300 border-indigo-600/50'}`;
+      roleBadge.textContent = isAgent ? 'AGENTE' : 'MESTRE';
+    }
+
+    if (isAgent && state.activeTab === 'gm') state.activeTab = 'sheet';
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      if (isAgent && btn.dataset.tab === 'gm') {
+        btn.classList.add('hidden');
+      } else {
+        btn.classList.remove('hidden');
+        const active = btn.dataset.tab === state.activeTab;
+        btn.className = `nav-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition whitespace-nowrap ${
+          active ? 'bg-indigo-600 text-white shadow-sm' : 'text-zinc-400 hover:text-zinc-100 hover:bg-[#181c28]'
+        }`;
+      }
+    });
+
+    if (state.activeTab === 'sheet') root.innerHTML = renderSheetTab();
+    else if (state.activeTab === 'vtt') root.innerHTML = renderVttTab();
+    else if (state.activeTab === 'compendium') root.innerHTML = renderCompendiumTab();
+    else if (state.activeTab === 'gm') root.innerHTML = renderGmTab();
+    else if (state.activeTab === 'roller') root.innerHTML = renderRollerTab();
+
+    if (window.lucide) lucide.createIcons();
+    attachTabEvents();
+    if (state.activeTab === 'vtt') initVttCanvas();
+  }
+
+  function attachLobbyEvents() {
+    const genBtn = document.getElementById('lob-gen-code');
+    if (genBtn) genBtn.addEventListener('click', () => {
+      document.getElementById('lob-gm-code').value = 'ORDO-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+    });
+    const clBtn = document.getElementById('lob-open-cloud');
+    if (clBtn) clBtn.addEventListener('click', openCloudModal);
+
+    document.getElementById('lob-enter-gm').addEventListener('click', async () => {
+      state.session.role = 'gm';
+      state.session.campaignName = document.getElementById('lob-gm-camp').value.trim() || 'Campanha';
+      state.session.roomCode = (document.getElementById('lob-gm-code').value.trim() || 'ORDO-001').toUpperCase();
+      state.session.roomPass = document.getElementById('lob-gm-pass').value;
+      state.session.entered = true;
+      state.vtt.roomCode = state.session.roomCode;
+      state.activeTab = 'gm';
+      initBroadcast();
+      saveState(true);
+      startCloudPolling();
+      if (state.session.cloudMode === 'supabase') await pushRoomToCloud();
+      render();
+      showSimpleToast(`Sala ${state.session.roomCode} aberta como Mestre!`);
+    });
+
+    document.getElementById('lob-enter-ag').addEventListener('click', async () => {
+      const code = (document.getElementById('lob-ag-code').value.trim() || 'ORDO-001').toUpperCase();
+      state.session.role = 'agent';
+      state.session.roomCode = code;
+      state.session.roomPass = document.getElementById('lob-ag-pass').value;
+      state.session.playerName = document.getElementById('lob-ag-name').value.trim() || 'Jogador';
+      state.session.linkedCharId = document.getElementById('lob-ag-char').value;
+      state.activeCharId = state.session.linkedCharId;
+      state.vtt.roomCode = code;
+      state.session.entered = true;
+      state.activeTab = 'sheet';
+      initBroadcast();
+      if (state.session.cloudMode === 'supabase') {
+        const ok = await pullRoomFromCloud(true);
+        if (!ok) { /* keeps local fallback */ }
+      }
+      saveState(true);
+      startCloudPolling();
+      render();
+      showSimpleToast(`Você entrou na sala ${code} como Agente!`);
+    });
+  }
+
+  function attachTabEvents() {
+    const root = document.getElementById('app-root');
+
+    if (state.activeTab === 'sheet') {
+      const char = getActiveChar();
+      const st = calcStats(char);
+
+      root.querySelector('#char-selector').addEventListener('change', (e) => { state.activeCharId = e.target.value; saveState(); render(); });
+      root.querySelector('#btn-new-char').addEventListener('click', () => { const nc = createDefaultAgent({ name: 'Agente ' + (state.characters.length + 1) }); state.characters.push(nc); state.activeCharId = nc.id; saveState(); render(); });
+      root.querySelector('#btn-dup-char').addEventListener('click', () => { const copy = JSON.parse(JSON.stringify(char)); copy.id = 'ag_' + Math.random().toString(36).slice(2, 9); copy.name += ' (Cópia)'; state.characters.push(copy); state.activeCharId = copy.id; saveState(); render(); });
+      const delBtn = root.querySelector('#btn-del-char');
+      if (delBtn) delBtn.addEventListener('click', () => { state.characters = state.characters.filter(c => c.id !== char.id); state.activeCharId = state.characters[0].id; saveState(); render(); });
+
+      root.querySelectorAll('[data-sheet-sub]').forEach(b => b.addEventListener('click', () => { state.sheetSubTab = b.dataset.sheetSub; saveState(); render(); }));
+
+      root.querySelector('#btn-send-to-combat').addEventListener('click', () => {
+        const pv = char.pvCur !== null ? char.pvCur : st.pvMax;
+        const pe = char.peCur !== null ? char.peCur : st.peMax;
+        const san = char.sanCur !== null ? char.sanCur : st.sanMax;
+        const initRoll = rollD20Test(`Iniciativa (${char.name})`, char.attrs.AGI, char.trainedSkills['Iniciativa'] || 0);
+        state.gm.combatants.push({ id: 'c_' + Date.now(), name: char.name, type: 'agent', init: initRoll.total, pv, pvMax: st.pvMax, pe, peMax: st.peMax, san, sanMax: st.sanMax, def: st.defTotal, nex: char.nex, vd: 0, conditions: [] });
+        state.gm.combatants.sort((a, b) => b.init - a.init);
+        saveState(); showSimpleToast(`${char.name} entrou no combate (Iniciativa ${initRoll.total})!`);
+      });
+
+      root.querySelectorAll('[data-char-field]').forEach(el => el.addEventListener('change', (e) => {
+        const f = e.target.dataset.charField;
+        char[f] = (f === 'nex' || f === 'defBonus') ? Number(e.target.value) : e.target.value;
+        if (f === 'origin') {
+          const orig = ORIGINS.find(o => o.name === char.origin);
+          if (orig) orig.skills.forEach(s => { if (!char.trainedSkills[s]) char.trainedSkills[s] = 5; });
+        }
+        saveState(); render();
+      }));
+
+      root.querySelectorAll('[data-attr-inc]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.attrInc; if (char.attrs[k] < 5) { char.attrs[k]++; saveState(); render(); } }));
+      root.querySelectorAll('[data-attr-dec]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.attrDec; if (char.attrs[k] > 0) { char.attrs[k]--; saveState(); render(); } }));
+      root.querySelectorAll('[data-roll-attr]').forEach(b => b.addEventListener('click', () => rollD20Test(`Atributo ${b.dataset.rollAttr} (${char.name})`, char.attrs[b.dataset.rollAttr], 0)));
+      root.querySelectorAll('[data-vdelta]').forEach(b => b.addEventListener('click', () => {
+        const [field, deltaStr] = b.dataset.vdelta.split(':');
+        const maxMap = { pvCur: st.pvMax, peCur: st.peMax, sanCur: st.sanMax };
+        const cur = char[field] !== null ? char[field] : maxMap[field];
+        char[field] = Math.max(0, cur + Number(deltaStr));
+        saveState(); render();
+      }));
+      root.querySelectorAll('[data-toggle-cond]').forEach(b => b.addEventListener('click', () => {
+        const c = b.dataset.toggleCond;
+        char.conditions = char.conditions || [];
+        if (char.conditions.includes(c)) char.conditions = char.conditions.filter(x => x !== c);
+        else char.conditions.push(c);
+        saveState(); render();
+      }));
+      root.querySelectorAll('[data-roll-skill]').forEach(b => b.addEventListener('click', () => {
+        const sName = b.dataset.rollSkill;
+        const sk = SKILLS.find(x => x.name === sName) || { attr: 'AGI' };
+        rollD20Test(`${sName} (${char.name})`, char.attrs[sk.attr], Number(char.trainedSkills[sName]) || 0);
+      }));
+      root.querySelectorAll('[data-skill-tier]').forEach(sel => sel.addEventListener('change', (e) => { char.trainedSkills[e.target.dataset.skillTier] = Number(e.target.value); saveState(); render(); }));
+      const pUp = root.querySelector('#char-portrait-upload');
+      if (pUp) pUp.addEventListener('change', (e) => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = () => { char.portrait = r.result; saveState(); render(); };
+        r.readAsDataURL(f);
+      });
+      const pClr = root.querySelector('#char-portrait-clear');
+      if (pClr) pClr.addEventListener('click', (e) => { e.preventDefault(); char.portrait = null; saveState(); render(); });
+      const notesEl = root.querySelector('#char-notes-input');
+      if (notesEl) notesEl.addEventListener('input', (e) => { char.notes = e.target.value; saveState(); });
+
+      root.querySelectorAll('[data-roll-dmg]').forEach(b => b.addEventListener('click', () => { const item = char.inventory.find(i => i.id === b.dataset.rollDmg); if (item) rollCustomExpr(`Dano: ${item.name}`, item.dmg); }));
+      root.querySelectorAll('[data-roll-crit]').forEach(b => b.addEventListener('click', () => { const item = char.inventory.find(i => i.id === b.dataset.rollCrit); if (item) rollCriticalDmg(item.name, item.dmg, item.crit); }));
+      root.querySelectorAll('[data-mod-inv]').forEach(b => b.addEventListener('click', () => {
+        const item = char.inventory.find(i => i.id === b.dataset.modInv);
+        if (!item) return;
+        item.mods = item.mods || []; item.curses = item.curses || [];
+        openModal(`
+          <div class="p-4 border-b border-[#222836] flex items-center justify-between"><h3 class="font-bold text-sm">Modificações & Maldições — ${escapeHtml(item.name)}</h3><button id="m-close"><i data-lucide="x" class="w-5 h-5"></i></button></div>
+          <div class="p-4 space-y-3 overflow-y-auto text-xs">
+            <div class="font-semibold text-zinc-300">Modificações (+I Cat cada)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+              ${EQUIPMENT.mods.map(m => `<button data-tog-mod="${escapeHtml(m.name)}" class="text-left p-2 rounded-lg border ${item.mods.includes(m.name) ? 'bg-indigo-600/30 border-indigo-500 text-indigo-100' : 'bg-[#0b0d13] border-[#222836] text-zinc-300'}"><b>${m.name}</b><div class="text-[10px] text-zinc-400">${m.desc}</div></button>`).join('')}
+            </div>
+            <div class="font-semibold text-purple-300 pt-1">Maldições (+II 1ª / +I seg.)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+              ${EQUIPMENT.curses.map(c => `<button data-tog-curse="${escapeHtml(c.name)}" class="text-left p-2 rounded-lg border ${item.curses.includes(c.name) ? 'bg-purple-600/30 border-purple-500 text-purple-100' : 'bg-[#0b0d13] border-[#222836] text-zinc-300'}"><b>${c.name}</b><div class="text-[10px] text-zinc-400">${c.desc}</div></button>`).join('')}
+            </div>
+          </div>
+        `);
+        document.getElementById('m-close').addEventListener('click', closeModal);
+        document.querySelectorAll('[data-tog-mod]').forEach(btn => btn.addEventListener('click', () => {
+          const n = btn.dataset.togMod;
+          item.mods = item.mods.includes(n) ? item.mods.filter(x => x !== n) : [...item.mods, n];
+          saveState(); closeModal(); render();
+        }));
+        document.querySelectorAll('[data-tog-curse]').forEach(btn => btn.addEventListener('click', () => {
+          const n = btn.dataset.togCurse;
+          item.curses = item.curses.includes(n) ? item.curses.filter(x => x !== n) : [...item.curses, n];
+          saveState(); closeModal(); render();
+        }));
+      }));
+      root.querySelectorAll('[data-del-inv]').forEach(b => b.addEventListener('click', () => { char.inventory = char.inventory.filter(i => i.id !== b.dataset.delInv); saveState(); render(); }));
+      root.querySelectorAll('[data-cast-ritual]').forEach(b => b.addEventListener('click', () => {
+        const rName = b.dataset.castRitual, safeId = b.dataset.ritId;
+        const sel = root.querySelector(`[data-rit-mode="${safeId}"]`);
+        const mode = sel ? sel.value : 'normal';
+        const rObj = RITUALS.find(x => x.name === rName) || { circle: 1, upgrades: '-' };
+        const info = getRitualExtraCost(rObj, mode);
+        const curPE = char.peCur !== null ? char.peCur : st.peMax;
+        if (curPE >= info.total) char.peCur = curPE - info.total;
+        const res = rollD20Test(`Custo do Paranormal (${rName} — ${info.label}, DT ${15 + info.total})`, char.attrs.INT, Number(char.trainedSkills['Ocultismo']) || 0);
+        saveState(); render(); showRollToast(res);
+      }));
+      root.querySelectorAll('[data-del-ritual]').forEach(b => b.addEventListener('click', () => { char.rituals = char.rituals.filter(r => r !== b.dataset.delRitual); saveState(); render(); }));
+      root.querySelectorAll('[data-del-power]').forEach(b => b.addEventListener('click', () => { char.powers.splice(Number(b.dataset.delPower), 1); saveState(); render(); }));
+
+      const addItemBtn = root.querySelector('#btn-add-item-modal');
+      if (addItemBtn) addItemBtn.addEventListener('click', () => {
+        openModal(`
+          <div class="p-4 border-b border-[#222836] flex items-center justify-between"><h3 class="font-bold">Adicionar Item</h3><button id="m-close"><i data-lucide="x" class="w-5 h-5"></i></button></div>
+          <div class="p-4 space-y-3 overflow-y-auto">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-56 overflow-y-auto">
+              ${EQUIPMENT.weapons.map(w => `<button data-pick-w="${escapeHtml(w.name)}" class="text-left p-2 rounded-lg bg-[#0b0d13] border border-[#222836] hover:border-red-500 text-xs"><b>${w.name}</b> (${w.dmg})</button>`).join('')}
+              ${EQUIPMENT.protections.map(p => `<button data-pick-p="${escapeHtml(p.name)}" class="text-left p-2 rounded-lg bg-[#0b0d13] border border-[#222836] hover:border-emerald-500 text-xs"><b>${p.name}</b> (+${p.defBonus} Def)</button>`).join('')}
+              ${EQUIPMENT.general.map(g => `<button data-pick-g="${escapeHtml(g.name)}" class="text-left p-2 rounded-lg bg-[#0b0d13] border border-[#222836] hover:border-amber-500 text-xs"><b>${g.name}</b></button>`).join('')}
+            </div>
+            <div class="border-t border-[#222836] pt-3 space-y-2">
+              <div class="text-xs font-semibold text-zinc-400">Ou Item Customizado</div>
+              <div class="grid grid-cols-3 gap-2">
+                <input id="cust-i-name" placeholder="Nome" class="col-span-3 sm:col-span-1 bg-[#0b0d13] border border-[#222836] rounded-lg px-2 py-1.5 text-xs" />
+                <input id="cust-i-cat" type="number" min="0" max="4" value="0" placeholder="Cat" class="bg-[#0b0d13] border border-[#222836] rounded-lg px-2 py-1.5 text-xs" />
+                <input id="cust-i-sp" type="number" min="0" value="1" placeholder="Espaços" class="bg-[#0b0d13] border border-[#222836] rounded-lg px-2 py-1.5 text-xs" />
+              </div>
+              <button id="cust-i-add" class="w-full py-2 rounded-lg bg-indigo-600 text-xs font-semibold text-white">Adicionar Customizado</button>
+            </div>
+          </div>
+        `);
+        document.getElementById('m-close').addEventListener('click', closeModal);
+        document.querySelectorAll('[data-pick-w]').forEach(btn => btn.addEventListener('click', () => { const w = EQUIPMENT.weapons.find(x => x.name === btn.dataset.pickW); char.inventory.push({ id: 'i_' + Date.now(), name: w.name, cat: w.cat, spaces: w.spaces, qty: 1, isWeapon: true, dmg: w.dmg, crit: w.crit }); saveState(); closeModal(); render(); }));
+        document.querySelectorAll('[data-pick-p]').forEach(btn => btn.addEventListener('click', () => { const p = EQUIPMENT.protections.find(x => x.name === btn.dataset.pickP); char.inventory.push({ id: 'i_' + Date.now(), name: p.name, cat: p.cat, spaces: p.spaces, qty: 1, isArmor: true, def: p.defBonus }); saveState(); closeModal(); render(); }));
+        document.querySelectorAll('[data-pick-g]').forEach(btn => btn.addEventListener('click', () => { const g = EQUIPMENT.general.find(x => x.name === btn.dataset.pickG); char.inventory.push({ id: 'i_' + Date.now(), name: g.name, cat: g.cat, spaces: g.spaces, qty: 1 }); saveState(); closeModal(); render(); }));
+        document.getElementById('cust-i-add').addEventListener('click', () => {
+          const name = document.getElementById('cust-i-name').value.trim();
+          if (!name) return;
+          char.inventory.push({ id: 'i_' + Date.now(), name, cat: Number(document.getElementById('cust-i-cat').value) || 0, spaces: Number(document.getElementById('cust-i-sp').value) || 1, qty: 1 });
+          saveState(); closeModal(); render();
+        });
+      });
+
+      const addRitBtn = root.querySelector('#btn-add-ritual-modal');
+      if (addRitBtn) addRitBtn.addEventListener('click', () => {
+        openModal(`<div class="p-4 border-b border-[#222836] flex items-center justify-between"><h3 class="font-bold">Aprender Ritual</h3><button id="m-close"><i data-lucide="x" class="w-5 h-5"></i></button></div><div class="p-4 grid grid-cols-1 sm:grid-cols-2 gap-2 overflow-y-auto">${RITUALS.map(r => `<button data-pick-rit="${escapeHtml(r.name)}" class="text-left p-2.5 rounded-xl bg-[#0b0d13] border border-[#222836] hover:border-purple-500 text-xs"><b>${r.name}</b> (${r.circle}º)</button>`).join('')}</div>`);
+        document.getElementById('m-close').addEventListener('click', closeModal);
+        document.querySelectorAll('[data-pick-rit]').forEach(btn => btn.addEventListener('click', () => { if (!char.rituals.includes(btn.dataset.pickRit)) char.rituals.push(btn.dataset.pickRit); saveState(); closeModal(); render(); }));
+      });
+
+      const addPowBtn = root.querySelector('#btn-add-power-modal');
+      if (addPowBtn) addPowBtn.addEventListener('click', () => {
+        const clsObj2 = CLASSES[char.classe] || CLASSES.Especialista;
+        const allPowers = [...(clsObj2.powers || []), ...PARANORMAL_POWERS.map(p => `${p.name} (${p.element}): ${p.desc}`)];
+        openModal(`<div class="p-4 border-b border-[#222836] flex items-center justify-between"><h3 class="font-bold">Adicionar Poder</h3><button id="m-close"><i data-lucide="x" class="w-5 h-5"></i></button></div><div class="p-4 space-y-2 overflow-y-auto"><div class="flex gap-2"><input id="cust-p-input" placeholder="Ou digite poder customizado..." class="flex-1 bg-[#0b0d13] border border-[#222836] rounded-lg px-2.5 py-1.5 text-xs" /><button id="cust-p-btn" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-xs font-semibold text-white">Adicionar</button></div><div class="space-y-1.5 max-h-64 overflow-y-auto">${allPowers.map(p => `<button data-pick-pow="${escapeHtml(p)}" class="w-full text-left p-2 rounded-lg bg-[#0b0d13] border border-[#222836] hover:border-amber-500 text-xs">${escapeHtml(p)}</button>`).join('')}</div></div>`);
+        document.getElementById('m-close').addEventListener('click', closeModal);
+        document.getElementById('cust-p-btn').addEventListener('click', () => { const val = document.getElementById('cust-p-input').value.trim(); if (val) { char.powers.push(val); saveState(); closeModal(); render(); } });
+        document.querySelectorAll('[data-pick-pow]').forEach(btn => btn.addEventListener('click', () => { char.powers.push(btn.dataset.pickPow); saveState(); closeModal(); render(); }));
+      });
+    }
+
+    if (state.activeTab === 'vtt') {
+      root.querySelectorAll('[data-vtt-tool]').forEach(b => b.addEventListener('click', () => { state.vtt.tool = b.dataset.vttTool; saveState(); render(); }));
+      root.querySelector('#vtt-preset').addEventListener('change', (e) => { state.vtt.preset = e.target.value; state.vtt.bgImage = null; saveState(); render(); });
+      root.querySelector('#vtt-clear-fog').addEventListener('click', () => { state.vtt.fogCells = []; saveState(); render(); });
+      root.querySelector('#vtt-zoom-in').addEventListener('click', () => { state.vtt.zoom = Math.min(2.4, Number(((state.vtt.zoom || 1) + 0.15).toFixed(2))); saveState(); render(); });
+      root.querySelector('#vtt-zoom-out').addEventListener('click', () => { state.vtt.zoom = Math.max(0.5, Number(((state.vtt.zoom || 1) - 0.15).toFixed(2))); saveState(); render(); });
+      root.querySelector('#vtt-zoom-reset').addEventListener('click', () => { state.vtt.zoom = 1; state.vtt.panX = 0; state.vtt.panY = 0; saveState(); render(); });
+      const syncBtn = root.querySelector('#vtt-sync-combat');
+      if (syncBtn) syncBtn.addEventListener('click', () => {
+        const added = syncAllCombatToVtt();
+        render();
+        showSimpleToast(added > 0 ? `${added} combatente(s) sincronizado(s) ao mapa!` : 'PV e nomes atualizados com o combate.');
+      });
+      root.querySelectorAll('[data-vtt-hide-tok]').forEach(b => b.addEventListener('click', () => {
+        const t = state.vtt.tokens.find(x => x.id === b.dataset.vttHideTok);
+        if (t) { t.hidden = !t.hidden; saveState(); render(); }
+      }));
+      root.querySelectorAll('[data-vtt-size-tok]').forEach(sel => sel.addEventListener('change', (e) => {
+        const t = state.vtt.tokens.find(x => x.id === e.target.dataset.vttSizeTok);
+        if (t) { t.size = Number(e.target.value) || 1; saveState(); render(); }
+      }));
+      root.querySelectorAll('[data-vtt-pv]').forEach(b => b.addEventListener('click', () => {
+        const [id, d] = b.dataset.vttPv.split(':');
+        const t = state.vtt.tokens.find(x => x.id === id);
+        if (t) {
+          t.pv = Math.max(0, t.pv + Number(d));
+          if (t.combatantId) {
+            const c = state.gm.combatants.find(x => x.id === t.combatantId);
+            if (c) c.pv = t.pv;
+          }
+          saveState(); render();
+        }
+      }));
+      root.querySelectorAll('[data-vtt-del-tok]').forEach(b => b.addEventListener('click', () => { state.vtt.tokens = state.vtt.tokens.filter(t => t.id !== b.dataset.vttDelTok); saveState(); render(); }));
+      root.querySelector('#vtt-upload-bg').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => { state.vtt.bgImage = reader.result; saveState(); render(); };
+        reader.readAsDataURL(file);
+      });
+      const pullBtn = root.querySelector('#vtt-pull-cloud');
+      if (pullBtn) pullBtn.addEventListener('click', () => pullRoomFromCloud(true));
+      const addTokBtn = root.querySelector('#vtt-add-token-modal');
+      if (addTokBtn) addTokBtn.addEventListener('click', () => {
+        openModal(`
+          <div class="p-4 border-b border-[#222836] flex items-center justify-between"><h3 class="font-bold">Adicionar Token ao Mapa</h3><button id="m-close"><i data-lucide="x" class="w-5 h-5"></i></button></div>
+          <div class="p-4 space-y-3 overflow-y-auto">
+            <div class="text-xs font-semibold text-zinc-400">Agentes</div>
+            <div class="flex flex-wrap gap-2">${state.characters.map(c => `<button data-tok-ag="${c.id}" class="px-3 py-1.5 rounded-lg bg-emerald-950/50 border border-emerald-700/50 text-xs font-semibold text-emerald-200">+ ${escapeHtml(c.name)}</button>`).join('')}</div>
+            <div class="text-xs font-semibold text-zinc-400 pt-2">Ameaças (Bestiário)</div>
+            <div class="grid grid-cols-2 gap-1.5 max-h-48 overflow-y-auto">${BESTIARY.slice(0, 16).map(b => `<button data-tok-mob="${escapeHtml(b.name)}" class="text-left p-2 rounded-lg bg-[#0b0d13] border border-[#222836] hover:border-red-500 text-xs">${b.name} (VD ${b.vd})</button>`).join('')}</div>
+          </div>
+        `);
+        document.getElementById('m-close').addEventListener('click', closeModal);
+        document.querySelectorAll('[data-tok-ag]').forEach(btn => btn.addEventListener('click', () => {
+          const c = state.characters.find(x => x.id === btn.dataset.tokAg);
+          const st = calcStats(c);
+          state.vtt.tokens.push({ id: 't_' + Date.now(), combatantId: null, charId: c.id, name: c.name.split(' ')[0], gx: 5, gy: 5, size: 1, hidden: false, color: '#10b981', type: 'agent', pv: c.pvCur ?? st.pvMax, pvMax: st.pvMax });
+          saveState(); closeModal(); render();
+        }));
+        document.querySelectorAll('[data-tok-mob]').forEach(btn => btn.addEventListener('click', () => {
+          const m = BESTIARY.find(x => x.name === btn.dataset.tokMob);
+          state.vtt.tokens.push({ id: 't_' + Date.now(), combatantId: null, charId: null, name: m.name.split(' ')[0], gx: 9, gy: 5, size: 1, hidden: false, color: '#ef4444', type: 'threat', pv: m.pv, pvMax: m.pv });
+          saveState(); closeModal(); render();
+        }));
+      });
+      root.querySelector('#vtt-room-modal').addEventListener('click', () => {
+        openModal(`
+          <div class="p-4 border-b border-[#222836] flex items-center justify-between"><h3 class="font-bold">Sala Fechada Multiplayer</h3><button id="m-close"><i data-lucide="x" class="w-5 h-5"></i></button></div>
+          <div class="p-4 space-y-3 text-xs text-zinc-300">
+            <div class="p-3 rounded-xl dossier-inset"><span class="text-zinc-400">Código da Sala:</span> <b class="text-indigo-300 text-sm ml-1">${escapeHtml(state.vtt.roomCode)}</b></div>
+            <p>Para jogar em tempo real com seus amigos em uma sala fechada fora da prévia local, você tem dois caminhos:</p>
+            <ul class="list-disc pl-4 space-y-1 text-zinc-400">
+              <li><b>Sem servidor (P2P WebRTC):</b> Usar biblioteca como <i>PeerJS</i> ou <i>Trystero</i> para sincronizar tokens e rolagens direto entre os navegadores pelo código da sala.</li>
+              <li><b>Servidor Fechado Dedicado:</b> Hospedar este arquivo em um servidor Node.js + Socket.io (ou Supabase Realtime) com senha de acesso da campanha.</li>
+            </ul>
+            <p class="text-zinc-400">Por enquanto, você pode usar o botão <b>Importar/Exportar JSON</b> no topo para compartilhar o estado exato do mapa e das fichas.</p>
+          </div>
+        `);
+        document.getElementById('m-close').addEventListener('click', closeModal);
+      });
+    }
+
+    if (state.activeTab === 'compendium') {
+      root.querySelectorAll('[data-comp-sub]').forEach(b => b.addEventListener('click', () => { state.compendiumSubTab = b.dataset.compSub; state.compendiumFilter = 'all'; saveState(); render(); }));
+      root.querySelectorAll('[data-comp-filter]').forEach(b => b.addEventListener('click', () => { state.compendiumFilter = b.dataset.compFilter; saveState(); render(); }));
+      const searchEl = root.querySelector('#comp-search');
+      if (searchEl) searchEl.addEventListener('input', (e) => { state.compendiumSearch = e.target.value; render(); const ni = document.getElementById('comp-search'); if (ni) { ni.focus(); ni.setSelectionRange(ni.value.length, ni.value.length); } });
+      root.querySelectorAll('[data-add-bestiary]').forEach(b => b.addEventListener('click', () => {
+        const mob = BESTIARY.find(x => x.name === b.dataset.addBestiary);
+        if (!mob) return;
+        const count = state.gm.combatants.filter(c => c.name.startsWith(mob.name)).length + 1;
+        state.gm.combatants.push({ id: 'c_' + Date.now(), name: `${mob.name} #${count}`, type: 'threat', init: Math.floor(Math.random() * 20) + 1, pv: mob.pv, pvMax: mob.pv, pe: 0, peMax: 0, san: 0, sanMax: 0, def: mob.def, nex: 0, vd: mob.vd, conditions: [] });
+        state.gm.combatants.sort((a, b2) => b2.init - a.init);
+        saveState(); showSimpleToast(`${mob.name} #${count} adicionado ao combate!`);
+      }));
+    }
+
+    if (state.activeTab === 'gm') {
+      root.querySelector('#gm-membrane').addEventListener('change', (e) => { state.gm.membrane = e.target.value; saveState(); render(); });
+      root.querySelector('#gm-roll-init').addEventListener('click', () => { state.gm.combatants.forEach(c => { c.init = Math.floor(Math.random() * 20) + 1; }); state.gm.combatants.sort((a, b) => b.init - a.init); state.gm.turnIndex = 0; saveState(); render(); });
+      root.querySelector('#gm-next-turn').addEventListener('click', () => { if (!state.gm.combatants.length) return; state.gm.turnIndex++; if (state.gm.turnIndex >= state.gm.combatants.length) { state.gm.turnIndex = 0; state.gm.round++; } saveState(); render(); });
+      root.querySelector('#gm-add-custom').addEventListener('click', () => {
+        openModal(`<div class="p-4 border-b border-[#222836] flex items-center justify-between"><h3 class="font-bold">Adicionar Participante</h3><button id="m-close"><i data-lucide="x" class="w-5 h-5"></i></button></div><div class="p-4 space-y-3"><input id="gm-nc-name" placeholder="Nome" class="w-full bg-[#0b0d13] border border-[#222836] rounded-lg px-3 py-2 text-sm" /><div class="grid grid-cols-3 gap-2"><input id="gm-nc-pv" type="number" value="40" class="bg-[#0b0d13] border border-[#222836] rounded-lg px-2 py-1.5 text-sm" /><input id="gm-nc-def" type="number" value="16" class="bg-[#0b0d13] border border-[#222836] rounded-lg px-2 py-1.5 text-sm" /><input id="gm-nc-vd" type="number" value="20" class="bg-[#0b0d13] border border-[#222836] rounded-lg px-2 py-1.5 text-sm" /></div><button id="gm-nc-save" class="w-full py-2 rounded-lg bg-indigo-600 text-sm font-semibold text-white">Adicionar</button></div>`);
+        document.getElementById('m-close').addEventListener('click', closeModal);
+        document.getElementById('gm-nc-save').addEventListener('click', () => {
+          const name = document.getElementById('gm-nc-name').value.trim() || 'Inimigo';
+          const pv = Number(document.getElementById('gm-nc-pv').value) || 30;
+          state.gm.combatants.push({ id: 'c_' + Date.now(), name, type: 'threat', init: Math.floor(Math.random() * 20) + 1, pv, pvMax: pv, pe: 0, peMax: 0, san: 0, sanMax: 0, def: Number(document.getElementById('gm-nc-def').value) || 15, nex: 0, vd: Number(document.getElementById('gm-nc-vd').value) || 0, conditions: [] });
+          state.gm.combatants.sort((a, b) => b.init - a.init); saveState(); closeModal(); render();
+        });
+      });
+      root.querySelectorAll('[data-c-init]').forEach(el => el.addEventListener('change', (e) => { const c = state.gm.combatants.find(x => x.id === e.target.dataset.cInit); if (c) { c.init = Number(e.target.value); state.gm.combatants.sort((a, b) => b.init - a.init); saveState(); render(); } }));
+      root.querySelectorAll('[data-c-pv]').forEach(b => b.addEventListener('click', () => { const [id, d] = b.dataset.cPv.split(':'); const c = state.gm.combatants.find(x => x.id === id); if (c) { c.pv = Math.max(0, c.pv + Number(d)); syncCombatantToTokens(c); saveState(); render(); } }));
+      root.querySelectorAll('[data-c-san]').forEach(b => b.addEventListener('click', () => { const [id, d] = b.dataset.cSan.split(':'); const c = state.gm.combatants.find(x => x.id === id); if (c) { c.san = Math.max(0, c.san + Number(d)); saveState(); render(); } }));
+      root.querySelectorAll('[data-c-del]').forEach(b => b.addEventListener('click', () => { state.gm.combatants = state.gm.combatants.filter(x => x.id !== b.dataset.cDel); if (state.gm.turnIndex >= state.gm.combatants.length) state.gm.turnIndex = 0; saveState(); render(); }));
+      root.querySelector('#gm-urg-dec').addEventListener('click', () => { state.gm.investigation.urgencyLeft = Math.max(0, state.gm.investigation.urgencyLeft - 1); saveState(); render(); });
+      root.querySelector('#gm-urg-reset').addEventListener('click', () => { state.gm.investigation.urgencyLeft = state.gm.investigation.urgencyMax; saveState(); render(); });
+      root.querySelector('#gm-clue-add').addEventListener('click', () => { const t = root.querySelector('#gm-clue-input').value.trim(); if (t) { state.gm.investigation.clues.push({ id: 'cl_' + Date.now(), title: t, type: 'Pista', found: false }); saveState(); render(); } });
+      root.querySelectorAll('[data-toggle-clue]').forEach(b => b.addEventListener('click', () => { const cl = state.gm.investigation.clues.find(x => x.id === b.dataset.toggleClue); if (cl) { cl.found = !cl.found; saveState(); render(); } }));
+      root.querySelectorAll('[data-del-clue]').forEach(b => b.addEventListener('click', () => { state.gm.investigation.clues = state.gm.investigation.clues.filter(x => x.id !== b.dataset.delClue); saveState(); render(); }));
+      const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+      root.querySelector('#gm-gen-mission').addEventListener('click', () => { state.gm.generatedMission = { sujeito: pick(MISSION_TABLES.sujeito), acao: pick(MISSION_TABLES.acao), local: pick(MISSION_TABLES.local), aliado: pick(MISSION_TABLES.aliado), objeto: pick(MISSION_TABLES.objeto), evento: pick(MISSION_TABLES.evento) }; saveState(); render(); });
+      root.querySelector('#gm-gen-npc').addEventListener('click', () => { state.gm.generatedNpc = { nome: `${pick(NPC_TABLES.nomes)} ${pick(NPC_TABLES.sobrenomes)}`, faixa: pick(NPC_TABLES.faixa), aparencia: pick(NPC_TABLES.aparencia), personalidade: pick(NPC_TABLES.personalidade) }; saveState(); render(); });
+    }
+
+    if (state.activeTab === 'roller') {
+      const char = getActiveChar();
+      root.querySelector('#r-nd20-btn').addEventListener('click', () => rollD20Test('Teste Manual', Number(root.querySelector('#r-nd20-count').value) || 0, Number(root.querySelector('#r-nd20-mod').value) || 0));
+      root.querySelector('#r-expr-btn').addEventListener('click', () => rollCustomExpr('Rolagem Livre', root.querySelector('#r-expr-input').value));
+      root.querySelectorAll('[data-quick-expr]').forEach(b => b.addEventListener('click', () => rollCustomExpr(`Dado Rápido (${b.dataset.quickExpr})`, b.dataset.quickExpr)));
+      root.querySelectorAll('[data-paranormal-pe]').forEach(b => b.addEventListener('click', () => { const pe = Number(b.dataset.paranormalPe); rollD20Test(`Custo do Paranormal (DT ${15 + pe})`, char.attrs.INT, Number(char.trainedSkills['Ocultismo']) || 0); }));
+      root.querySelector('#r-clear-log').addEventListener('click', () => { state.diceLog = []; saveState(); render(); });
+    }
+  }
+
+  document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => { state.activeTab = btn.dataset.tab; saveState(); render(); }));
+  document.getElementById('btn-open-cloud').addEventListener('click', openCloudModal);
+  document.getElementById('btn-open-io').addEventListener('click', openIOModal);
+  document.getElementById('btn-back-lobby').addEventListener('click', () => {
+    state.session.entered = false;
+    saveState(true);
+    render();
+  });
+  initBroadcast();
+  startCloudPolling();
+  render();
+})();
+</script>
+</body>
+</html>
